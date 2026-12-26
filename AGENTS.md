@@ -144,7 +144,8 @@ README.md                      使用者導向的完整說明
 - 若自動合併失敗，先檢查 **Settings → Actions → General → Workflow permissions** 是否允許 workflow 取得 write 權限，或 `gh-pages` 是否有分支保護規則；可改為手動合併一次。
 - GitHub Pages 的 Source 必須設為 **GitHub Actions**（不要選「Deploy from a branch → gh-pages」，否則會直接發佈未建置的原始碼）。
 - `hugo.toml` 的 `baseURL`（`https://anoy.net/`）僅本機／預設用；CI 會以 `--baseURL "${{ steps.pages.outputs.base_url }}/"` 覆寫，勿在模板硬編站點網址。
-- Pinned Actions：`actions/checkout@v7`、`actions/configure-pages@v6`、`peaceiris/actions-hugo@v3`、`actions/upload-pages-artifact@v5`、`actions/deploy-pages@v5`。升級前先確認 Pages 行為與 `base_url` 輸出格式。
+- Pinned Actions：`actions/checkout@v7`、`actions/configure-pages@v6`、`actions/upload-pages-artifact@v5`、`actions/deploy-pages@v5`；Hugo `0.148.1` extended 由 workflow 直接從官方 GitHub Release 下載（不使用第三方 Hugo action）。升級前先確認 Pages 行為與 `base_url` 輸出格式。
+- 組織若設定 Actions allowlist（例如只允許 `anoynet/*`），即使是 GitHub 官方 `actions/*` 也會被擋下，workflow 會以 `startup_failure` 結束；需在 Organization Settings → Actions → General 允許 GitHub 建立的 actions（或全部）。
 - 自訂網域由 Pages 設定管理，資安政策／隱私連結請維持指向站內既有頁面與錨點（`guidelines` 的 `#beliefs`、`#privacy`、`#report`、`#join` 等）。
 
 ## 9. 驗證清單（每次變更後）
