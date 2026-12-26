@@ -140,7 +140,7 @@ README.md                      使用者導向的完整說明
 
 - 分支配置：`main` 僅保留 `README.md` 與 `LICENSE`；網站原始碼、內容與 workflow 都在 `gh-pages` 分支。
 - Workflow 只在 `gh-pages` 分支 push 或手動 `workflow_dispatch` 觸發；請勿把網站原始碼放回 `main`。
-- PR 自動化合併：`.github/workflows/pr-auto-merge.yml` 會對所有指向 `gh-pages` 的 PR 執行 Hugo 建置，成功後以 `gh pr merge --squash --delete-branch` 自動合併（僅限同倉庫、非 draft 的 PR；fork 的 PR 只跑建置、不會自動合併）。合併產生 `gh-pages` push 後再由 `deploy.yml` 部署。
+- PR 自動化合併：`.github/workflows/pr-auto-merge.yml` 會對所有指向 `gh-pages` 的 PR 執行 Hugo 建置，成功後以 `gh pr merge --squash --delete-branch` 自動合併（僅限同倉庫、非 draft 的 PR；fork 的 PR 只跑建置、不會自動合併）。合併後因 `GITHUB_TOKEN` 產生的 push 不會觸發其他 workflow，workflow 會再以 `gh workflow run deploy.yml --ref gh-pages` 派送部署（需要 job 的 `actions: write` 權限）。
 - 若自動合併失敗，先檢查 **Settings → Actions → General → Workflow permissions** 是否允許 workflow 取得 write 權限，或 `gh-pages` 是否有分支保護規則；可改為手動合併一次。
 - GitHub Pages 的 Source 必須設為 **GitHub Actions**（不要選「Deploy from a branch → gh-pages」，否則會直接發佈未建置的原始碼）。
 - `hugo.toml` 的 `baseURL`（`https://anoy.net/`）僅本機／預設用；CI 會以 `--baseURL "${{ steps.pages.outputs.base_url }}/"` 覆寫，勿在模板硬編站點網址。
