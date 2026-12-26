@@ -1,0 +1,24 @@
+{{- $p := . -}}
+{{- if gt $p.TotalPages 1 }}
+<nav class="pagination" aria-label="分頁導覽">
+  {{- if $p.HasPrev }}
+    <a class="pagination__arrow" href="{{ $p.Prev.URL }}" aria-label="上一頁">{{ partial "icon.html" (dict "name" "arrow-left") }}</a>
+  {{- else }}
+    <span class="pagination__arrow is-disabled" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-left") }}</span>
+  {{- end }}
+
+  {{- range $p.Pagers }}
+    {{- if eq . $p }}
+      <span class="is-current" aria-current="page">{{ .PageNumber }}</span>
+    {{- else }}
+      <a href="{{ .URL }}" aria-label="第 {{ .PageNumber }} 頁">{{ .PageNumber }}</a>
+    {{- end }}
+  {{- end }}
+
+  {{- if $p.HasNext }}
+    <a class="pagination__arrow" href="{{ $p.Next.URL }}" aria-label="下一頁">{{ partial "icon.html" (dict "name" "arrow-right") }}</a>
+  {{- else }}
+    <span class="pagination__arrow is-disabled" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-right") }}</span>
+  {{- end }}
+</nav>
+{{- end }}

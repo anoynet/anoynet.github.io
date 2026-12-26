@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $pages := .Pages.ByDate.Reverse -}}
+{{- $paginator := .Paginate $pages -}}
+<section class="page-head">
+  <div class="container">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow"><span class="eyebrow__num">INTEL</span> 情報</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="page-head__lead">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="section list-section">
+  <div class="container">
+    {{ partial "filter-bar.html" (dict "active" "") }}
+
+    {{- if $paginator.Pages }}
+      {{- $offset := mul (sub $paginator.PageNumber 1) $paginator.PagerSize -}}
+      <div class="post-list">
+        {{- range $i, $p := $paginator.Pages }}
+          {{ partial "post-row.html" (dict "page" $p "index" (add $offset $i)) }}
+        {{- end }}
+      </div>
+      {{ partial "pagination.html" $paginator }}
+    {{- else }}
+      <div class="empty-state">
+        <span class="empty-state__icon">{{ partial "icon.html" (dict "name" "message-circle") }}</span>
+        <h3>這裡還沒有情報</h3>
+        <p>目前沒有符合的內容。換個版塊看看，或者成為第一個分享技術觀察的人。</p>
+        <a class="btn btn--primary btn--sm" href="{{ "guidelines/#join" | relURL }}">了解如何加入 {{ partial "icon.html" (dict "name" "arrow-right") }}</a>
+      </div>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

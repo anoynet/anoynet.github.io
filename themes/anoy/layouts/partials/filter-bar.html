@@ -1,0 +1,14 @@
+{{- $active := .active | default "" -}}
+<div class="filter-bar" role="navigation" aria-label="依版塊篩選">
+  <a class="chip{{ if not $active }} is-active{{ end }}" href="{{ "posts/" | relURL }}"{{ if not $active }} aria-current="page"{{ end }}>
+    全部 <span class="chip__count">{{ len (where site.RegularPages "Section" "posts") }}</span>
+  </a>
+  {{- range site.Data.boards }}
+    {{- $count := 0 -}}
+    {{- with site.GetPage (printf "/categories/%s" .name) }}{{ $count = len .Pages }}{{ end -}}
+    {{- $url := partial "category-url.html" .name }}
+    <a class="chip{{ if eq $active .name }} is-active{{ end }}" href="{{ $url }}"{{ if eq $active .name }} aria-current="page"{{ end }}>
+      {{ .name }} <span class="chip__count">{{ $count }}</span>
+    </a>
+  {{- end }}
+</div>

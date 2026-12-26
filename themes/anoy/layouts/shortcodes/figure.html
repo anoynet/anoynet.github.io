@@ -1,0 +1,15 @@
+{{- $src := .Get "src" | default (.Get 0) -}}
+{{- $alt := .Get "alt" | default (.Get "caption") | default "" -}}
+{{- $caption := .Get "caption" -}}
+{{- $width := .Get "width" -}}
+{{- $class := .Get "class" | default "" -}}
+{{- $dest := $src -}}
+{{- if and (hasPrefix $src "/") (not (hasPrefix $src "//")) -}}
+  {{- $dest = $src | replaceRE "^/" "" | relURL -}}
+{{- end -}}
+<figure class="prose-figure{{ with $class }} {{ . }}{{ end }}">
+  <img src="{{ $dest }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ with $width }} width="{{ . }}"{{ end }}>
+  {{- with $caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

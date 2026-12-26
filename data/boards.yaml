@@ -1,0 +1,32 @@
+# 技術版塊設定
+# name 必須與文章 front matter 的 categories 完全相同，首頁才能正確統計情報數量。
+- name: "匿名技術"
+  icon: "fingerprint"
+  tagline: "隱藏不是終點，威脅模型才是。"
+  description: "Tor、I2P、VPN 與反指紋實戰。從網路層到瀏覽器層，理解匿名工具的能力與邊界。"
+  featured: true
+
+- name: "OSINT 情報"
+  icon: "radar"
+  tagline: "從公開資料，拼出可驗證的真相。"
+  description: "地理定位、衛星影像、帳號關聯與調查方法。強調來源、交叉驗證與研究倫理。"
+
+- name: "網絡空間"
+  icon: "globe"
+  tagline: "路由器、電纜與協議，構成新的疆界。"
+  description: "網路治理、數位主權、BGP 與關鍵基礎設施。讀懂技術如何形塑地緣政治與日常自由。"
+
+- name: "密碼與隱私"
+  icon: "key"
+  tagline: "密碼學，是數位時代的基礎設施。"
+  description: "端對端加密、零知識證明與後量子密碼遷移。追蹤協議演進，以及它對每個人的實際影響。"
+
+- name: "漏洞與威脅"
+  icon: "bug"
+  tagline: "看懂攻擊，才談得上防禦。"
+  description: "CVE 追蹤、供應鏈攻擊、惡意程式與 APT 動態。用防禦者與攻擊者雙重視角拆解事件。"
+
+- name: "工具與實測"
+  icon: "terminal"
+  tagline: "先跑起來，再談信任。"
+  description: "Tails、Whonix、Qubes OS 與開源工具實測。在隔離環境中驗證功能、效能與取捨。"

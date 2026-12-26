@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- $isCategory := eq .Data.Singular "category" -}}
+{{- $board := false -}}
+{{- range site.Data.boards -}}
+  {{- if eq .name $.Title -}}{{- $board = . -}}{{- end -}}
+{{- end -}}
+{{- $pages := .Pages.ByDate.Reverse -}}
+{{- $paginator := .Paginate $pages -}}
+
+<section class="page-head page-head--term">
+  <div class="container">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow">
+      <span class="eyebrow__num">{{ if $isCategory }}BOARD{{ else }}TAG{{ end }}</span>
+      {{ if $isCategory }}技術版塊{{ else }}標籤{{ end }}
+    </p>
+    <h1>
+      {{- if $board }}{{ $board.name }}{{ else }}#{{ .Title }}{{ end -}}
+    </h1>
+    {{- if $board }}
+      <p class="page-head__lead">{{ $board.tagline }}</p>
+      <p class="page-head__desc">{{ $board.description }}</p>
+    {{- else }}
+      <p class="page-head__lead">所有標記為「{{ .Title }}」的匿名情報與技術討論。</p>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section list-section">
+  <div class="container">
+    {{- if $isCategory }}
+      {{ partial "filter-bar.html" (dict "active" .Title) }}
+    {{- end }}
+
+    {{- if $paginator.Pages }}
+      {{- $offset := mul (sub $paginator.PageNumber 1) $paginator.PagerSize -}}
+      <div class="post-list">
+        {{- range $i, $p := $paginator.Pages }}
+          {{ partial "post-row.html" (dict "page" $p "index" (add $offset $i)) }}
+        {{- end }}
+      </div>
+      {{ partial "pagination.html" $paginator }}
+    {{- else }}
+      <div class="empty-state">
+        <span class="empty-state__icon">{{ partial "icon.html" (dict "name" "message-circle") }}</span>
+        <h3>這裡還沒有情報</h3>
+        <p>目前沒有符合的內容。換個版塊看看，或者成為第一個分享技術觀察的人。</p>
+        <a class="btn btn--primary btn--sm" href="{{ "posts/" | relURL }}">回到所有情報 {{ partial "icon.html" (dict "name" "arrow-right") }}</a>
+      </div>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

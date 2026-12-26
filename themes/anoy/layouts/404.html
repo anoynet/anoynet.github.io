@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="error-page">
+  <div class="container error-page__inner">
+    <span class="error-page__code" aria-hidden="true">404</span>
+    <p class="eyebrow"><span class="eyebrow__num">SIGNAL LOST</span> 訊號遺失</p>
+    <h1>這個節點不存在，<br>或者已經下線。</h1>
+    <p class="error-page__lead">頁面可能已被移除，或連結位址有誤。回到首頁重新路由，或搜尋你想找的技術情報。</p>
+    <div class="error-page__actions">
+      <a class="btn btn--primary" href="{{ site.Home.RelPermalink }}">回到首頁 {{ partial "icon.html" (dict "name" "arrow-right") }}</a>
+      <a class="btn btn--ghost" href="{{ "search/" | relURL }}">搜尋情報 {{ partial "icon.html" (dict "name" "search") }}</a>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,72 @@
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    {{ partial "brand.html" (dict "class" "") }}
+
+    <nav class="site-nav" aria-label="主要導覽">
+      <ul>
+        {{- range site.Menus.main }}
+          {{- $url := "" -}}
+          {{- with .Page -}}{{- $url = .RelPermalink -}}{{- else -}}{{- $url = .URL | replaceRE "^/" "" | relURL -}}{{- end -}}
+          {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) -}}
+          {{- if eq .Identifier "boards" -}}
+            {{- $active = and (or (eq $.Kind "taxonomy") (eq $.Kind "term")) (eq $.Data.Singular "category") -}}
+          {{- end -}}
+          <li>
+            <a href="{{ $url }}"{{ if $active }} class="is-active" aria-current="page"{{ end }}>{{ .Name }}</a>
+          </li>
+        {{- end }}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="icon-btn" href="{{ "search/" | relURL }}" aria-label="搜尋情報" title="搜尋（按 /）">
+        {{ partial "icon.html" (dict "name" "search") }}
+      </a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切換淺色／深色主題" title="切換主題">
+        <span class="theme-toggle__sun">{{ partial "icon.html" (dict "name" "sun") }}</span>
+        <span class="theme-toggle__moon">{{ partial "icon.html" (dict "name" "moon") }}</span>
+      </button>
+      <a class="btn btn--primary btn--sm site-header__cta" href="{{ "guidelines/#join" | relURL }}">
+        加入社群 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="開啟選單">
+        <span class="nav-toggle__open">{{ partial "icon.html" (dict "name" "menu") }}</span>
+        <span class="nav-toggle__close">{{ partial "icon.html" (dict "name" "close") }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav aria-hidden="true" inert>
+  <div class="mobile-nav__head">
+    {{ partial "brand.html" (dict "class" "") }}
+    <button class="icon-btn" type="button" data-nav-close aria-label="關閉選單">
+      {{ partial "icon.html" (dict "name" "close") }}
+    </button>
+  </div>
+  <nav class="mobile-nav__body" aria-label="行動裝置導覽">
+    <ul>
+      {{- range $i, $item := site.Menus.main }}
+        {{- $url := "" -}}
+        {{- with $item.Page -}}{{- $url = .RelPermalink -}}{{- else -}}{{- $url = $item.URL | replaceRE "^/" "" | relURL -}}{{- end -}}
+        {{- $active := or ($.IsMenuCurrent "main" $item) ($.HasMenuCurrent "main" $item) -}}
+        {{- if eq $item.Identifier "boards" -}}
+          {{- $active = and (or (eq $.Kind "taxonomy") (eq $.Kind "term")) (eq $.Data.Singular "category") -}}
+        {{- end -}}
+        <li style="--i: {{ $i }}">
+          <a href="{{ $url }}"{{ if $active }} class="is-active" aria-current="page"{{ end }}>
+            <span class="mono">0{{ add $i 1 }}</span>
+            <span>{{ $item.Name }}</span>
+            {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+          </a>
+        </li>
+      {{- end }}
+    </ul>
+  </nav>
+  <div class="mobile-nav__foot">
+    <a class="btn btn--primary" href="{{ "guidelines/#join" | relURL }}">
+      加入社群 {{ partial "icon.html" (dict "name" "arrow-right") }}
+    </a>
+    <p class="mono">匿名 · 開源 · 求真</p>
+  </div>
+</div>

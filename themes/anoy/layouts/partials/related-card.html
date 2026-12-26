@@ -1,0 +1,21 @@
+{{- $p := . -}}
+{{- $cat := index $p.Params.categories 0 -}}
+{{- $catURL := partial "category-url.html" $cat -}}
+<article class="related-card">
+  <a class="related-card__cover" href="{{ $p.RelPermalink }}" aria-hidden="true" tabindex="-1">
+    <span class="mono">Anoy / {{ $p.Date.Format "2006.01" }}</span>
+    <strong>“</strong>
+    <span class="related-card__cat">{{ $cat }}</span>
+  </a>
+  <div class="related-card__body">
+    <div class="related-card__meta mono">
+      <a class="tag tag--accent" href="{{ $catURL }}">{{ $cat }}</a>
+      <span>{{ $p.Date.Format "2006.01.02" }}</span>
+    </div>
+    <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <div class="related-card__foot mono">
+      <span>{{ $p.Params.author }}</span>
+      <span>{{ partial "icon.html" (dict "name" "message-circle") }} {{ $p.Params.replies | default 0 }}</span>
+    </div>
+  </div>
+</article>

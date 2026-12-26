@@ -1,0 +1,11 @@
+name = "Anoy"
+license = "MIT"
+description = "Anoy 匿名網絡社群 — 為匿名技術、OSINT 與網絡空間資訊站設計的 Hugo 主題。深色優先、青檸點綴、無外部依賴。"
+min_version = "0.148.0"
+tags = ["blog", "community", "dark", "responsive", "anonymous", "chinese"]
+
+[author]
+  name = "Anoy"
+
+[original]
+  name = "Anoy"

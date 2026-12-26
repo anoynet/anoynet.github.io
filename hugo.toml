@@ -1,0 +1,87 @@
+# Anoy.net — 匿名技術、OSINT 與網絡空間的技術交流社群與前沿資訊站
+# 部署到 GitHub Pages 時，baseURL 會被 workflow 以 configure-pages 的實際網址覆寫。
+baseURL = "https://anoy.net/"
+languageCode = "zh-Hant"
+defaultContentLanguage = "zh-hant"
+title = "Anoy 匿名網絡社群"
+theme = "anoy"
+
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = false
+summaryLength = 110
+timeZone = "Asia/Taipei"
+
+[pagination]
+  pagerSize = 6
+  path = "page"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[outputs]
+  home = ["html", "rss", "json"]
+  section = ["html", "rss"]
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = false
+  [markup.highlight]
+    noClasses = true
+    style = "github-dark"
+    lineNos = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[menus]
+  [[menus.main]]
+    name = "情報"
+    pageRef = "/posts"
+    weight = 10
+  [[menus.main]]
+    name = "版塊"
+    identifier = "boards"
+    url = "categories/"
+    weight = 20
+  [[menus.main]]
+    name = "關於"
+    pageRef = "/about"
+    weight = 30
+  [[menus.main]]
+    name = "守則"
+    pageRef = "/guidelines"
+    weight = 40
+
+[params]
+  description = "Anoy 是一個聚焦匿名技術、OSINT 與網絡空間的技術交流社群與前沿資訊站。我們追蹤隱私工具、開源情報與資安趨勢，把複雜的技術拆成可驗證、可操作的知識。"
+  tagline = "掌握匿名技術，讀懂網絡空間。"
+  ogImage = "images/og-cover.png"
+
+  # SEO 與社群分享（選填）
+  [params.seo]
+    locale = "zh_TW"
+    twitter = ""            # 例如 "@anoy"：填入後輸出 twitter:site / twitter:creator
+    sameAs = []             # 例如 ["https://github.com/your-org"]：輸出 Organization sameAs
+
+  # 首頁統計數字
+  [params.stats]
+    members = "4,820"
+    briefs = "1,284"
+    tools = "326"
+    boards = "6"
+
+  # 留言區（選填）：填入 Giscus 參數後會自動啟用；留空則顯示靜態提示卡。
+  # 建立方式：https://giscus.app
+  [params.giscus]
+    repo = ""
+    repoId = ""
+    category = "Announcements"
+    categoryId = ""
+    mapping = "pathname"
+    reactionsEnabled = "1"
+    inputPosition = "top"
+    theme = "preferred_color_scheme"
+    lang = "zh-TW"

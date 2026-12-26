@@ -1,0 +1,37 @@
+{{- $p := .page -}}
+{{- $i := .index | default 0 -}}
+{{- $cat := index $p.Params.categories 0 -}}
+{{- $catURL := partial "category-url.html" $cat -}}
+<article class="post-row reveal" style="--delay: {{ mul (mod $i 4) 60 }}ms">
+  <span class="post-row__index mono">{{ printf "%02d" (add $i 1) }}</span>
+  <div class="post-row__body">
+    <div class="post-row__tags">
+      {{- with $cat }}
+        <a class="tag tag--accent" href="{{ $catURL }}">{{ . }}</a>
+      {{- end }}
+      {{- with $p.Params.tags }}
+        {{- range first 2 . }}
+          <span class="tag">#{{ . }}</span>
+        {{- end }}
+      {{- end }}
+    </div>
+    <h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    {{- with $p.Description }}
+      <p class="post-row__excerpt">{{ . }}</p>
+    {{- end }}
+    <div class="post-row__meta">
+      <span class="post-row__author">
+        {{ partial "avatar.html" (dict "name" $p.Params.author "class" "avatar--sm") }}
+        {{ $p.Params.author }}
+      </span>
+      <span class="meta-item">{{ partial "icon.html" (dict "name" "clock") }} {{ $p.ReadingTime }} 分鐘閱讀</span>
+      <span class="meta-item">{{ partial "icon.html" (dict "name" "message-circle") }} {{ $p.Params.replies | default 0 }} 則回覆</span>
+      <time class="meta-item" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
+    </div>
+  </div>
+  <div class="post-row__side">
+    <a class="post-row__go" href="{{ $p.RelPermalink }}" aria-label="閱讀：{{ $p.Title }}">
+      {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+    </a>
+  </div>
+</article>

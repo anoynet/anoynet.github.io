@@ -1,0 +1,5 @@
+{{- $name := .name | default "匿名貢獻者" -}}
+{{- $first := index (split $name " ") 0 -}}
+{{- $initial := substr $first 0 1 -}}
+{{- $c := add 1 (mod (hash.FNV32a $name) 5) -}}
+<span class="avatar avatar--c{{ $c }}{{ with .class }} {{ . }}{{ end }}" aria-hidden="true">{{ $initial }}</span>

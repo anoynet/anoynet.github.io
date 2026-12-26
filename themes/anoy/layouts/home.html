@@ -1,0 +1,344 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $posts = $posts.ByDate.Reverse -}}
+{{- $featured := false -}}
+{{- with first 1 (where $posts "Params.featured" true) -}}{{- $featured = index . 0 -}}{{- end -}}
+{{- if not $featured -}}{{- $featured = index $posts 0 -}}{{- end -}}
+{{- $rest := first 5 (where $posts "Permalink" "!=" $featured.Permalink) -}}
+{{- $boards := site.Data.boards -}}
+{{- $heroAliases := slice "cipher_owl #7F3A" "traceroute #9B71" "nullbyte #D10A" "airgap_anne #6A3F" -}}
+
+{{/* ============ HERO ============ */}}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__badge hero-in" style="--d: 0ms">
+        <span class="status-dot" aria-hidden="true"></span>
+        匿名技術 · OSINT · 網絡空間
+        <span class="hero__badge-sep" aria-hidden="true">/</span>
+        <span class="mono">EST. 2024</span>
+      </p>
+
+      <h1 class="hero__title hero-in" id="hero-title" style="--d: 80ms">
+        <span class="hero__line">掌握匿名技術，</span>
+        <span class="hero__line">讀懂<em>網絡空間<svg class="hero__scribble" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C46 5 96 4 140 8c30 3 54 2 76-2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></em>。</span>
+      </h1>
+
+      <p class="hero__lead hero-in" style="--d: 160ms">
+        Anoy 是一個聚焦匿名技術、OSINT 與網絡空間的技術交流社群與前沿資訊站。我們追蹤隱私工具、開源情報與資安趨勢，把複雜的技術拆成可驗證、可操作的知識。
+      </p>
+
+      <div class="hero__actions hero-in" style="--d: 240ms">
+        <a class="btn btn--primary" href="{{ "posts/" | relURL }}">
+          閱讀最新情報 {{ partial "icon.html" (dict "name" "arrow-right") }}
+        </a>
+        <a class="btn btn--ghost" href="{{ "categories/" | relURL }}">
+          探索技術版塊 {{ partial "icon.html" (dict "name" "radar") }}
+        </a>
+      </div>
+
+      <div class="hero__proof hero-in" style="--d: 320ms">
+        <div class="avatar-stack" aria-hidden="true">
+          {{- range $heroAliases }}
+            {{ partial "avatar.html" (dict "name" . "class" "avatar--stack") }}
+          {{- end }}
+        </div>
+        <p><strong>{{ site.Params.stats.members }}</strong> 位研究者與開發者，正在交換情報</p>
+      </div>
+    </div>
+
+    <div class="hero__stage" aria-label="匿名技術配置示範">
+      <div class="hero__orbit hero__orbit--a" aria-hidden="true"></div>
+      <div class="hero__orbit hero__orbit--b" aria-hidden="true"></div>
+      <span class="hero__ghost" aria-hidden="true">ANON</span>
+
+      <div class="id-card" data-id-card>
+        <div class="id-card__top mono">
+          <span>ANOY / OPSEC PASS</span>
+          <span>NODE. <span data-id-number>7F3A</span></span>
+        </div>
+
+        <div class="id-card__visual" aria-hidden="true">
+          <span class="id-card__plus id-card__plus--tl">+</span>
+          <span class="id-card__plus id-card__plus--tr">+</span>
+          <span class="id-card__plus id-card__plus--bl">+</span>
+          <span class="id-card__plus id-card__plus--br">+</span>
+          <svg class="id-card__glyph" viewBox="0 0 32 32" focusable="false">
+            <rect width="32" height="32" rx="9" fill="currentColor"/>
+            <circle cx="11.2" cy="12.4" r="2.1" fill="var(--accent)"/>
+            <circle cx="20.8" cy="12.4" r="2.1" fill="var(--accent)"/>
+            <rect x="7" y="18.2" width="18" height="4.4" rx="2.2" fill="var(--accent)" transform="rotate(-4 16 20.4)"/>
+          </svg>
+          <span class="id-card__vertical mono">OPSEC · 2026</span>
+        </div>
+
+        <div class="id-card__identity">
+          <span class="id-card__label mono">OPSEC 配置</span>
+          <strong class="id-card__alias" data-id-alias>Tor × PGP</strong>
+        </div>
+
+        <div class="id-card__traits">
+          <span data-id-trait-1>橋接模式</span>
+          <span data-id-trait-2>指紋最小化</span>
+          <span>零信任</span>
+        </div>
+
+        <div class="id-card__barcode" aria-hidden="true"></div>
+
+        <button class="id-card__shuffle" type="button" data-id-shuffle>
+          {{ partial "icon.html" (dict "name" "shuffle") }}
+          <span data-id-shuffle-label>換一組配置</span>
+        </button>
+      </div>
+
+      <div class="float-note float-note--a" aria-hidden="true">
+        <span class="float-note__icon">{{ partial "icon.html" (dict "name" "radar") }}</span>
+        <span><strong>每週情報簡報</strong><small>每週四更新 · RSS 訂閱</small></span>
+      </div>
+      <div class="float-note float-note--b" aria-hidden="true">
+        <span class="float-note__icon">{{ partial "icon.html" (dict "name" "terminal") }}</span>
+        <span><strong>工具實測筆記</strong><small>Tails · Whonix · Qubes OS</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ============ TICKER ============ */}}
+<div class="ticker" data-ticker aria-label="Anoy 關注領域">
+  <div class="ticker__viewport">
+    <div class="ticker__track">
+      {{- range seq 2 }}
+      <div class="ticker__group"{{ if gt . 1 }} aria-hidden="true"{{ end }}>
+        {{- range slice "Tor 網路觀測" "OSINT 工具實測" "後量子密碼遷移" "瀏覽器指紋防禦" "供應鏈安全" "網絡空間前沿" "匿名 · 開源 · 求真" }}
+          <span class="ticker__item"><span class="ticker__dot"></span>{{ . }}</span>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+  <button class="ticker__toggle" type="button" data-ticker-toggle aria-label="暫停跑馬燈" aria-pressed="false">
+    <span class="ticker__pause">{{ partial "icon.html" (dict "name" "pause") }}</span>
+    <span class="ticker__play">{{ partial "icon.html" (dict "name" "play") }}</span>
+  </button>
+</div>
+
+{{/* ============ BOARDS ============ */}}
+<section class="section boards-section" aria-labelledby="boards-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal"><span class="eyebrow__num">01</span> 技術版塊</p>
+        <h2 id="boards-title" class="reveal" style="--delay: 60ms">選一個領域，<br>深入技術現場。</h2>
+      </div>
+      <a class="section-link reveal" style="--delay: 120ms" href="{{ "categories/" | relURL }}">
+        全部版塊 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+      </a>
+    </div>
+
+    <div class="boards">
+      {{- range $i, $b := $boards }}
+        {{- $count := 0 -}}
+        {{- with site.GetPage (printf "/categories/%s" $b.name) }}{{ $count = len .Pages }}{{ end -}}
+        {{- $link := partial "category-url.html" $b.name -}}
+        <article class="board-card reveal{{ if $b.featured }} board-card--featured{{ end }}" style="--delay: {{ mul $i 70 }}ms">
+          <div class="board-card__top">
+            <span class="board-card__icon">{{ partial "icon.html" (dict "name" $b.icon) }}</span>
+            <span class="board-card__num mono">0{{ add $i 1 }}</span>
+          </div>
+          <div class="board-card__body">
+            <h3><a href="{{ $link }}">{{ $b.name }}</a></h3>
+            <p>{{ $b.description }}</p>
+          </div>
+          <div class="board-card__foot">
+            <span class="mono board-card__count">{{ $count }} 篇情報</span>
+            <span class="board-card__arrow">{{ partial "icon.html" (dict "name" "arrow-up-right") }}</span>
+          </div>
+        </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{/* ============ LATEST THREADS ============ */}}
+<section class="section section--alt threads-section" aria-labelledby="threads-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal"><span class="eyebrow__num">02</span> 最新情報</p>
+        <h2 id="threads-title" class="reveal" style="--delay: 60ms">最新情報與技術觀察</h2>
+      </div>
+      <a class="section-link reveal" style="--delay: 120ms" href="{{ "posts/" | relURL }}">
+        所有情報 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+      </a>
+    </div>
+
+    <div class="threads">
+      {{- with $featured }}
+      {{- $cat := index .Params.categories 0 -}}
+      <article class="thread-feature reveal">
+        <a class="thread-feature__art" href="{{ .RelPermalink }}" aria-hidden="true" tabindex="-1">
+          <span class="thread-feature__art-top mono">
+            <span>本期焦點</span>
+            <span>{{ .Date.Format "2006.01.02" }}</span>
+          </span>
+          <span class="thread-feature__quote">“</span>
+          <span class="thread-feature__cat">{{ $cat }}</span>
+        </a>
+        <div class="thread-feature__body">
+          <div class="thread-feature__tags">
+            <span class="tag tag--accent">{{ $cat }}</span>
+            {{- with .Params.tags }}{{- range first 2 . }}<span class="tag">#{{ . }}</span>{{ end }}{{- end }}
+          </div>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="thread-feature__excerpt">{{ .Description }}</p>
+          <div class="thread-feature__meta">
+            <span class="post-row__author">
+              {{ partial "avatar.html" (dict "name" .Params.author) }}
+              {{ .Params.author }}
+            </span>
+            <span class="meta-item">{{ partial "icon.html" (dict "name" "clock") }} {{ .ReadingTime }} 分鐘</span>
+            <span class="meta-item">{{ partial "icon.html" (dict "name" "message-circle") }} {{ .Params.replies }} 則回覆</span>
+          </div>
+          <a class="thread-feature__link" href="{{ .RelPermalink }}">
+            閱讀全文 {{ partial "icon.html" (dict "name" "arrow-right") }}
+          </a>
+        </div>
+      </article>
+      {{- end }}
+
+      <div class="thread-list">
+        {{- range $i, $p := $rest }}
+          {{- $cat := index $p.Params.categories 0 -}}
+          {{- $catURL := partial "category-url.html" $cat -}}
+          <article class="thread-row reveal" style="--delay: {{ mul $i 70 }}ms">
+            <span class="thread-row__num mono">0{{ add $i 1 }}</span>
+            <div class="thread-row__body">
+              <div class="thread-row__top">
+                <a class="tag tag--accent" href="{{ $catURL }}">{{ $cat }}</a>
+                <span class="thread-row__date mono">{{ $p.Date.Format "01.02" }}</span>
+              </div>
+              <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+              <div class="thread-row__meta mono">
+                <span>{{ $p.Params.author }}</span>
+                <span aria-hidden="true">·</span>
+                <span class="meta-item">{{ partial "icon.html" (dict "name" "message-circle") }} {{ $p.Params.replies | default 0 }}</span>
+              </div>
+            </div>
+            <a class="thread-row__go" href="{{ $p.RelPermalink }}" aria-label="閱讀：{{ $p.Title }}">
+              {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+            </a>
+          </article>
+        {{- end }}
+        <div class="thread-list__more reveal">
+          <a class="btn btn--ghost btn--sm" href="{{ "posts/" | relURL }}">
+            查看全部情報 {{ partial "icon.html" (dict "name" "arrow-right") }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ============ PRINCIPLES ============ */}}
+<section class="section principles-section" aria-labelledby="principles-title">
+  <div class="container">
+    <div class="principles">
+      <div class="principles__intro">
+        <p class="eyebrow reveal"><span class="eyebrow__num">03</span> 情報方法</p>
+        <h2 id="principles-title" class="reveal" style="--delay: 60ms">我們如何產出<br>可信的情報？</h2>
+        <p class="principles__lead reveal" style="--delay: 120ms">
+          匿名不是掩飾，而是一種威脅模型。Anoy 以開源驗證、隔離實測與對抗性思維，整理每一則情報。
+        </p>
+
+        <div class="pledges reveal" style="--delay: 180ms">
+          <p class="pledges__title mono">三條底線 / THE BASELINE</p>
+          <ul>
+            <li>{{ partial "icon.html" (dict "name" "check") }} 不公開未揭露個資</li>
+            <li>{{ partial "icon.html" (dict "name" "check") }} 不提供入侵與跟蹤教學</li>
+            <li>{{ partial "icon.html" (dict "name" "check") }} 不散佈未經查證情報</li>
+          </ul>
+          <a class="section-link" href="{{ "guidelines/" | relURL }}">閱讀完整守則 {{ partial "icon.html" (dict "name" "arrow-up-right") }}</a>
+        </div>
+      </div>
+
+      <div class="principles__list">
+        <article class="principle reveal">
+          <span class="principle__num mono">01</span>
+          <div>
+            <h3>開源驗證</h3>
+            <p>情報盡可能附上原始來源、時間戳與重現步驟，並清楚區分「已證實」與「待查證」，讓讀者能自行判斷。</p>
+          </div>
+        </article>
+        <article class="principle reveal" style="--delay: 80ms">
+          <span class="principle__num mono">02</span>
+          <div>
+            <h3>實測優先</h3>
+            <p>工具與方法在隔離環境中驗證，記錄版本與設定，拒絕把行銷文案當成資安結論。</p>
+          </div>
+        </article>
+        <article class="principle reveal" style="--delay: 160ms">
+          <span class="principle__num mono">03</span>
+          <div>
+            <h3>對抗性思考</h3>
+            <p>同時從攻擊者與防禦者的視角檢視問題，先理解威脅模型與失效模式，再討論該用什麼工具。</p>
+          </div>
+        </article>
+        <article class="principle reveal" style="--delay: 240ms">
+          <span class="principle__num mono">04</span>
+          <div>
+            <h3>倫理底線</h3>
+            <p>不公開未揭露的個人資料，不提供跟蹤或入侵教學，支持負責任揭露與當事人安全優先的調查方法。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="stats reveal" aria-label="社群數據">
+      <div class="stats__item">
+        <span class="stats__num">{{ site.Params.stats.briefs }}</span>
+        <span class="stats__label mono">情報簡報</span>
+      </div>
+      <div class="stats__item">
+        <span class="stats__num">{{ site.Params.stats.tools }}</span>
+        <span class="stats__label mono">工具實測</span>
+      </div>
+      <div class="stats__item">
+        <span class="stats__num">{{ site.Params.stats.members }}</span>
+        <span class="stats__label mono">技術成員</span>
+      </div>
+      <div class="stats__item">
+        <span class="stats__num">{{ site.Params.stats.boards }}</span>
+        <span class="stats__label mono">技術版塊</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ============ CTA ============ */}}
+<section class="cta-section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-panel reveal">
+      <div class="cta-panel__copy">
+        <p class="eyebrow eyebrow--ink"><span class="eyebrow__num">04</span> 加入 Anoy</p>
+        <h2 id="cta-title">看懂網絡，<br>再決定相信什麼。</h2>
+      </div>
+      <div class="cta-panel__side">
+        <p>從一份每週情報簡報開始。選一個代號，加入匿名技術、OSINT 與網絡空間的討論，把值得驗證的線索留在這裡。</p>
+        <div class="cta-panel__actions">
+          <a class="btn btn--ink" href="{{ "guidelines/#join" | relURL }}">
+            加入技術交流 {{ partial "icon.html" (dict "name" "arrow-right") }}
+          </a>
+          <a class="btn btn--outline-ink" href="{{ "about/" | relURL }}">先了解 Anoy</a>
+        </div>
+      </div>
+      <svg class="cta-panel__watermark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="9" fill="currentColor"/>
+        <circle cx="11.2" cy="12.4" r="2.1" fill="var(--accent)"/>
+        <circle cx="20.8" cy="12.4" r="2.1" fill="var(--accent)"/>
+        <rect x="7" y="18.2" width="18" height="4.4" rx="2.2" fill="var(--accent)" transform="rotate(-4 16 20.4)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+{{ end }}

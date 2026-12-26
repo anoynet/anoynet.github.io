@@ -1,0 +1,103 @@
+{{- $isHome := .IsHome -}}
+{{- $isPost := and .IsPage (eq .Section "posts") -}}
+{{- $title := cond $isHome site.Title (printf "%s · %s" .Title site.Title) -}}
+{{- $desc := .Description | default site.Params.description | plainify | truncate 160 -}}
+{{- $seo := site.Params.seo | default dict -}}
+{{- $locale := $seo.locale | default "zh_TW" -}}
+{{- $og := .Params.image | default site.Params.ogImage | default "images/og-cover.png" -}}
+{{- $ogURL := $og | absURL -}}
+{{- $ogExt := path.Ext ((urls.Parse $og).Path) | lower -}}
+{{- $ogType := "image/png" -}}
+{{- if in (slice ".jpg" ".jpeg") $ogExt }}{{ $ogType = "image/jpeg" }}{{ else if eq $ogExt ".webp" }}{{ $ogType = "image/webp" }}{{ else if eq $ogExt ".svg" }}{{ $ogType = "image/svg+xml" }}{{ end -}}
+{{- $ogAlt := .Params.imageAlt | default (cond $isHome (printf "%s — %s" site.Title site.Params.tagline) $title) -}}
+{{- $ogWidth := .Params.imageWidth | default 1200 -}}
+{{- $ogHeight := .Params.imageHeight | default 630 -}}
+{{- $noindex := or .Params.noindex (eq .Kind "404") -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="robots" content="{{ if $noindex }}noindex, nofollow{{ else }}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{{ end }}">
+{{- if $noindex }}
+<meta name="googlebot" content="noindex, nofollow">
+{{- end }}
+{{- $keywords := slice -}}
+{{- with .Params.tags }}{{ $keywords = $keywords | append . }}{{ end -}}
+{{- with .Params.categories }}{{ $keywords = $keywords | append . }}{{ end -}}
+{{- with $keywords }}
+<meta name="keywords" content="{{ delimit . ", " }}">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="generator" content="Hugo {{ hugo.Version }}">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d0f0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2efe4" media="(prefers-color-scheme: light)">
+<meta name="application-name" content="Anoy">
+<meta name="apple-mobile-web-app-title" content="Anoy">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('anoy-theme');
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      d.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "images/apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+<link rel="preload" href="{{ "fonts/BricolageGrotesque-Bold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+<link rel="sitemap" type="application/xml" href="{{ "sitemap.xml" | relURL }}">
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="{{ $locale }}">
+<meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ if $isHome }}{{ site.Title }} — {{ site.Params.tagline }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $ogURL }}">
+<meta property="og:image:secure_url" content="{{ $ogURL }}">
+<meta property="og:image:type" content="{{ $ogType }}">
+<meta property="og:image:width" content="{{ $ogWidth }}">
+<meta property="og:image:height" content="{{ $ogHeight }}">
+<meta property="og:image:alt" content="{{ $ogAlt }}">
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:author" content="{{ .Params.author }}">
+{{- with .Params.categories }}{{ range first 1 . }}
+<meta property="article:section" content="{{ . }}">
+{{- end }}{{ end }}
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+
+<meta name="twitter:card" content="summary_large_image">
+{{- with $seo.twitter }}
+<meta name="twitter:site" content="{{ . }}">
+<meta name="twitter:creator" content="{{ . }}">
+{{- end }}
+<meta name="twitter:title" content="{{ if $isHome }}{{ site.Title }} — {{ site.Params.tagline }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $ogURL }}">
+<meta name="twitter:image:alt" content="{{ $ogAlt }}">
+{{- if $isPost }}
+<meta name="twitter:label1" content="閱讀時間">
+<meta name="twitter:data1" content="{{ .ReadingTime }} 分鐘">
+{{- with .Params.categories }}{{ range first 1 . }}
+<meta name="twitter:label2" content="分類">
+<meta name="twitter:data2" content="{{ . }}">
+{{- end }}{{ end }}
+{{- end }}
+
+{{ partial "schema.html" . }}
