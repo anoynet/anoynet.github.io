@@ -68,7 +68,7 @@ themes/anoy/
     _markup/render-image.html  圖片：子路徑 + lazy loading + alt/title
     robots.txt                 Sitemap 絕對網址
     404.html
-.github/workflows/deploy.yml   GitHub Pages 部署（main 分支觸發）
+.github/workflows/deploy.yml   GitHub Pages 部署（gh-pages 分支觸發）
 README.md                      使用者導向的完整說明
 ```
 
@@ -137,8 +137,9 @@ README.md                      使用者導向的完整說明
 
 ## 8. 部署注意
 
-- Workflow 只在 `main` 分支 push 或手動 `workflow_dispatch` 觸發；若倉庫預設分支不是 `main`，需調整 workflow。
-- GitHub Pages 的 Source 必須設為 **GitHub Actions**。
+- 分支配置：`main` 僅保留 `README.md` 與 `LICENSE`；網站原始碼、內容與 workflow 都在 `gh-pages` 分支。
+- Workflow 只在 `gh-pages` 分支 push 或手動 `workflow_dispatch` 觸發；請勿把網站原始碼放回 `main`。
+- GitHub Pages 的 Source 必須設為 **GitHub Actions**（不要選「Deploy from a branch → gh-pages」，否則會直接發佈未建置的原始碼）。
 - `hugo.toml` 的 `baseURL`（`https://anoy.net/`）僅本機／預設用；CI 會以 `--baseURL "${{ steps.pages.outputs.base_url }}/"` 覆寫，勿在模板硬編站點網址。
 - Pinned Actions：`actions/checkout@v7`、`actions/configure-pages@v6`、`peaceiris/actions-hugo@v3`、`actions/upload-pages-artifact@v5`、`actions/deploy-pages@v5`。升級前先確認 Pages 行為與 `base_url` 輸出格式。
 - 自訂網域由 Pages 設定管理，資安政策／隱私連結請維持指向站內既有頁面與錨點（`guidelines` 的 `#beliefs`、`#privacy`、`#report`、`#join` 等）。
@@ -164,4 +165,4 @@ README.md                      使用者導向的完整說明
 - 文案維持技術情報站語氣：精確、可驗證、避免浮誇行銷詞；不要回到情感論壇或「匿名樹洞」風格。
 - 新增外部連結（文章內）請使用 `rel="noopener"` 等安全屬性（Markdown render hook 目前只處理內部連結加前綴；若需全站外部連結屬性可擴充 `render-link.html`）。
 - 修改使用者可見文案、設定鍵、front matter 欄位時，同步更新 `README.md`（及必要時本文件）。
-- 本專案尚未初始化 Git；若初始化並提交，遵循使用者全域規則（不直接提交 `main`、使用分支、Conventional Commits），且不要提交 `public/`、`resources/`、`.hugo_build.lock`。
+- Git 分支：`main` 只保留 `README.md` 與 `LICENSE`；日常開發在 `gh-pages` 的分支上提交（不直接提交 `main` 或共享的 `gh-pages`，遵循使用者全域規則與 Conventional Commits），且不要提交 `public/`、`resources/`、`.hugo_build.lock`。
