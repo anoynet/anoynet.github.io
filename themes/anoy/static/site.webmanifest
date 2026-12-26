@@ -1,6 +1,6 @@
 {
-  "name": "Anoy 匿名網絡社群",
-  "short_name": "Anoy",
+  "name": "anoy.net 匿名網絡社群",
+  "short_name": "anoy.net",
   "description": "聚焦匿名技術、OSINT 與網絡空間的技術交流社群與前沿資訊站。",
   "lang": "zh-Hant",
   "start_url": "./",

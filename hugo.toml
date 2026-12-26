@@ -3,7 +3,7 @@
 baseURL = "https://anoy.net/"
 languageCode = "zh-Hant"
 defaultContentLanguage = "zh-hant"
-title = "Anoy 匿名網絡社群"
+title = "anoy.net 匿名網絡社群"
 theme = "anoy"
 
 hasCJKLanguage = true
