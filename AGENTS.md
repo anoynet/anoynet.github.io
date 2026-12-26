@@ -110,7 +110,7 @@ README.md                      使用者導向的完整說明
 
 ## 6. 樣式與腳本慣例
 
-- CSS token 集中在 `themes/anoy/assets/css/main.css` 頂部 `:root` / `html[data-theme="dark"]` / `html[data-theme="light"]`；改顏色、間距、圓角優先改 token。
+- CSS token 集中在 `themes/anoy/assets/css/main.css` 頂部 `:root` / `html[data-theme="dark"]` / `html[data-theme="light"]`，檔案末尾的 **CYBER UI LAYER** 覆寫賽博風格視覺並定義 `--cyan`、`--cyan-soft`、`--cyan-line`、`--scanline` 等 token；改顏色、間距、圓角優先改這兩處 token。
 - 主題切換靠 `data-theme` 與 inline script（`head.html`）避免閃爍；圖示用 `.theme-toggle__sun` / `.theme-toggle__moon` 切換。
 - 響應式斷點：1080 / 1024 / 980 / 960 / 900 / 760 / 640 / 480 px；改版面後要檢查桌面（1440）、平板（820）、手機（390）皆無橫向溢出。
 - 所有動態效果尊重 `prefers-reduced-motion`；`.reveal` 進場由 `IntersectionObserver` 加 `.is-visible`，截圖或測試時可手動加上。
