@@ -137,19 +137,6 @@
     items.forEach((item) => observer.observe(item));
   }
 
-  /* ---------- Ticker pause ---------- */
-  function initTicker() {
-    const ticker = $('[data-ticker]');
-    const button = $('[data-ticker-toggle]');
-    if (!ticker || !button) return;
-    button.addEventListener('click', () => {
-      const paused = ticker.getAttribute('data-paused') === 'true';
-      ticker.setAttribute('data-paused', String(!paused));
-      button.setAttribute('aria-pressed', String(!paused));
-      button.setAttribute('aria-label', paused ? '暫停跑馬燈' : '播放跑馬燈');
-    });
-  }
-
   /* ---------- OPSEC stack card ---------- */
   function initIdentityCard() {
     const card = $('[data-id-card]');
@@ -612,7 +599,6 @@
   safe(initScroll);
   safe(initMobileNav);
   safe(initReveal);
-  safe(initTicker);
   safe(initIdentityCard);
   safe(initCopy);
   safe(initNativeShare);

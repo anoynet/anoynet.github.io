@@ -55,7 +55,7 @@ themes/anoy/
   static/site.webmanifest      PWA manifest
   layouts/
     baseof.html                外框：header / main / footer / toast / script
-    home.html                  首頁（Hero、跑馬燈、版塊、最新情報、情報方法、CTA）
+    home.html                  首頁（Hero、最新文章卡片、版塊、熱門討論、情報方法、CTA）
     home.json.json             搜尋索引（/index.json）
     list.html                  Section 列表（/posts/）
     term.html                  分類／標籤詞條頁（/categories/<term>/、/tags/<term>/）
@@ -114,7 +114,7 @@ README.md                      使用者導向的完整說明
 - 主題切換靠 `data-theme` 與 inline script（`head.html`）避免閃爍；圖示用 `.theme-toggle__sun` / `.theme-toggle__moon` 切換。
 - 響應式斷點：1080 / 1024 / 980 / 960 / 900 / 760 / 640 / 480 px；改版面後要檢查桌面（1440）、平板（820）、手機（390）皆無橫向溢出。
 - 所有動態效果尊重 `prefers-reduced-motion`；`.reveal` 進場由 `IntersectionObserver` 加 `.is-visible`，截圖或測試時可手動加上。
-- `main.js` 功能函式：`initTheme`、`initScroll`（header 狀態＋閱讀進度）、`initMobileNav`、`initReveal`、`initTicker`、`initIdentityCard`（OPSEC 配置卡洗牌）、`initCopy`、`initNativeShare`、`initTocSpy`、`initSearch`、`initGiscus`。全部以 `safe()` 呼叫，新增功能請比照。
+- `main.js` 功能函式：`initTheme`、`initScroll`（header 狀態＋閱讀進度）、`initMobileNav`、`initReveal`、`initIdentityCard`（OPSEC 配置卡洗牌）、`initCopy`、`initNativeShare`、`initTocSpy`、`initSearch`、`initGiscus`。全部以 `safe()` 呼叫，新增功能請比照。
 - 搜尋索引由 `layouts/home.json.json` 產生（欄位：`title`、`url`、`summary`、`date`、`categories`、`tags`、`author`、`content`）；`initSearch` 前端比對 `contentLower`，改索引欄位時同步更新 JS。
 - 圖示以 `partial "icon.html" (dict "name" "search")` 使用；新增圖示請在 `themes/anoy/assets/icons/` 加入同名 SVG（24×24、`stroke="currentColor"`、`stroke-width="1.8"`、round caps）。
 - 新增圖片／OG 素材放在 `themes/anoy/static/images/`；OG 封面為 1200×630 PNG、`apple-touch-icon.png` 180×180、`icon-192.png`、`icon-512.png`。品牌文案變更時記得同步重製這些點陣圖。

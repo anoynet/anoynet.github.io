@@ -104,31 +104,56 @@
   </div>
 </section>
 
-{{/* ============ TICKER ============ */}}
-<div class="ticker" data-ticker aria-label="Anoy 關注領域">
-  <div class="ticker__viewport">
-    <div class="ticker__track">
-      {{- range seq 2 }}
-      <div class="ticker__group"{{ if gt . 1 }} aria-hidden="true"{{ end }}>
-        {{- range slice "Tor 網路觀測" "OSINT 工具實測" "後量子密碼遷移" "瀏覽器指紋防禦" "供應鏈安全" "網絡空間前沿" "匿名 · 開源 · 求真" }}
-          <span class="ticker__item"><span class="ticker__dot"></span>{{ . }}</span>
-        {{- end }}
+{{/* ============ LATEST ARTICLES (CARDS) ============ */}}
+<section class="section articles-section" aria-labelledby="articles-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal"><span class="eyebrow__num">01</span> 最新文章</p>
+        <h2 id="articles-title" class="reveal" style="--delay: 60ms">最新發布的情報</h2>
       </div>
+      <a class="section-link reveal" style="--delay: 120ms" href="{{ "posts/" | relURL }}">
+        查看全部情報 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+      </a>
+    </div>
+
+    <div class="article-cards">
+      {{- range $i, $p := first 3 $posts }}
+        {{- $cat := index $p.Params.categories 0 -}}
+        <article class="article-card reveal" style="--delay: {{ mul $i 70 }}ms">
+          <a class="article-card__cover" href="{{ $p.RelPermalink }}" aria-hidden="true" tabindex="-1">
+            <span class="article-card__cover-top">
+              <span class="tag tag--accent">{{ $cat }}</span>
+              <span class="mono">{{ $p.Date.Format "2006.01.02" }}</span>
+            </span>
+            <span class="article-card__num mono" aria-hidden="true">0{{ add $i 1 }}</span>
+            <span class="article-card__mark" aria-hidden="true">“</span>
+            <span class="article-card__cat">{{ $cat }}</span>
+          </a>
+          <div class="article-card__body">
+            <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+            <p class="article-card__excerpt">{{ $p.Description }}</p>
+            <div class="article-card__meta">
+              <span class="post-row__author">
+                {{ partial "avatar.html" (dict "name" $p.Params.author "class" "avatar--sm") }}
+                {{ $p.Params.author }}
+              </span>
+              <span class="meta-item">{{ partial "icon.html" (dict "name" "clock") }} {{ $p.ReadingTime }} 分鐘</span>
+              <span class="meta-item">{{ partial "icon.html" (dict "name" "message-circle") }} {{ $p.Params.replies | default 0 }}</span>
+            </div>
+          </div>
+        </article>
       {{- end }}
     </div>
   </div>
-  <button class="ticker__toggle" type="button" data-ticker-toggle aria-label="暫停跑馬燈" aria-pressed="false">
-    <span class="ticker__pause">{{ partial "icon.html" (dict "name" "pause") }}</span>
-    <span class="ticker__play">{{ partial "icon.html" (dict "name" "play") }}</span>
-  </button>
-</div>
+</section>
 
 {{/* ============ BOARDS ============ */}}
 <section class="section boards-section" aria-labelledby="boards-title">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow reveal"><span class="eyebrow__num">01</span> 技術版塊</p>
+        <p class="eyebrow reveal"><span class="eyebrow__num">02</span> 技術版塊</p>
         <h2 id="boards-title" class="reveal" style="--delay: 60ms">選一個領域，<br>深入技術現場。</h2>
       </div>
       <a class="section-link reveal" style="--delay: 120ms" href="{{ "categories/" | relURL }}">
@@ -165,8 +190,8 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow reveal"><span class="eyebrow__num">02</span> 最新情報</p>
-        <h2 id="threads-title" class="reveal" style="--delay: 60ms">最新情報與技術觀察</h2>
+        <p class="eyebrow reveal"><span class="eyebrow__num">03</span> 熱門討論</p>
+        <h2 id="threads-title" class="reveal" style="--delay: 60ms">熱門討論與本期焦點</h2>
       </div>
       <a class="section-link reveal" style="--delay: 120ms" href="{{ "posts/" | relURL }}">
         所有情報 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
@@ -245,7 +270,7 @@
   <div class="container">
     <div class="principles">
       <div class="principles__intro">
-        <p class="eyebrow reveal"><span class="eyebrow__num">03</span> 情報方法</p>
+        <p class="eyebrow reveal"><span class="eyebrow__num">04</span> 情報方法</p>
         <h2 id="principles-title" class="reveal" style="--delay: 60ms">我們如何產出<br>可信的情報？</h2>
         <p class="principles__lead reveal" style="--delay: 120ms">
           匿名不是掩飾，而是一種威脅模型。Anoy 以開源驗證、隔離實測與對抗性思維，整理每一則情報。
@@ -320,7 +345,7 @@
   <div class="container">
     <div class="cta-panel reveal">
       <div class="cta-panel__copy">
-        <p class="eyebrow eyebrow--ink"><span class="eyebrow__num">04</span> 加入 Anoy</p>
+        <p class="eyebrow eyebrow--ink"><span class="eyebrow__num">05</span> 加入 Anoy</p>
         <h2 id="cta-title">看懂網絡，<br>再決定相信什麼。</h2>
       </div>
       <div class="cta-panel__side">
