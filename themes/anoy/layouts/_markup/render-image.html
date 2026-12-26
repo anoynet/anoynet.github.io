@@ -1,5 +1,0 @@
-{{- $dest := .Destination -}}
-{{- if and (hasPrefix $dest "/") (not (hasPrefix $dest "//")) -}}
-  {{- $dest = $dest | replaceRE "^/" "" | relURL -}}
-{{- end -}}
-<img src="{{ $dest }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">

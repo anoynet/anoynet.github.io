@@ -1,6 +1,0 @@
-{{- $url := "categories/" | relURL -}}
-{{- $term := . -}}
-{{- with site.GetPage (printf "/categories/%s" $term) -}}
-  {{- $url = .RelPermalink -}}
-{{- end -}}
-{{- return $url -}}

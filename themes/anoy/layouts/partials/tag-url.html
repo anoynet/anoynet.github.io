@@ -1,6 +1,0 @@
-{{- $url := "tags/" | relURL -}}
-{{- $term := . -}}
-{{- with site.GetPage (printf "/tags/%s" $term) -}}
-  {{- $url = .RelPermalink -}}
-{{- end -}}
-{{- return $url -}}

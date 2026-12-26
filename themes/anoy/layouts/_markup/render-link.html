@@ -1,5 +1,0 @@
-{{- $dest := .Destination -}}
-{{- if and (hasPrefix $dest "/") (not (hasPrefix $dest "//")) -}}
-  {{- $dest = $dest | replaceRE "^/" "" | relURL -}}
-{{- end -}}
-<a href="{{ $dest }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
