@@ -619,6 +619,10 @@ a.tag--accent:hover {
   letter-spacing: 0.24em;
   color: var(--muted);
 }
+.brand__sub--domain {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+}
 
 .site-nav ul {
   display: flex;
