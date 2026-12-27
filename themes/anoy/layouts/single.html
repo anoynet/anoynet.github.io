@@ -28,7 +28,7 @@
           </span>
           <span class="meta-item">{{ partial "icon.html" (dict "name" "clock") }} {{ .Date.Format "2006 年 1 月 2 日" }}</span>
           <span class="meta-item">{{ partial "icon.html" (dict "name" "clock") }} {{ .ReadingTime }} 分鐘閱讀</span>
-          <span class="meta-item">{{ partial "icon.html" (dict "name" "message-circle") }} {{ .Params.replies | default 0 }} 則回覆</span>
+          <span class="meta-item">{{ partial "icon.html" (dict "name" "message-circle") }} {{ .Params.replies | default 0 }} 個回覆</span>
           <button class="copy-btn" type="button" data-copy-link data-copy-url="{{ .Permalink }}" aria-label="複製這篇情報的連結">
             {{ partial "icon.html" (dict "name" "link") }} <span>複製連結</span>
           </button>

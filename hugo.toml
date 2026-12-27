@@ -56,7 +56,7 @@ timeZone = "Asia/Taipei"
     weight = 40
 
 [params]
-  description = "Anoy 是一個聚焦匿名技術、OSINT 與網絡空間的技術交流社群與前沿資訊站。我們追蹤隱私工具、開源情報與資安趨勢，把複雜的技術拆成可驗證、可操作的知識。"
+  description = "Anoy 是一個聚焦匿名技術、OSINT 與網絡空間的技術交流社群與前沿資訊站。我們追蹤私隱工具、開源情報與資安趨勢，把複雜的技術拆成可驗證、可操作的知識。"
   tagline = "掌握匿名技術，讀懂網絡空間。"
   ogImage = "images/og-cover.png"
 

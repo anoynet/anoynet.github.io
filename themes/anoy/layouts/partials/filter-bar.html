@@ -1,5 +1,5 @@
 {{- $active := .active | default "" -}}
-<div class="filter-bar" role="navigation" aria-label="依版塊篩選">
+<div class="filter-bar" role="navigation" aria-label="按版塊篩選">
   <a class="chip{{ if not $active }} is-active{{ end }}" href="{{ "posts/" | relURL }}"{{ if not $active }} aria-current="page"{{ end }}>
     全部 <span class="chip__count">{{ len (where site.RegularPages "Section" "posts") }}</span>
   </a>

@@ -25,7 +25,7 @@
         {{ $p.Params.author }}
       </span>
       <span class="meta-item">{{ partial "icon.html" (dict "name" "clock") }} {{ $p.ReadingTime }} 分鐘閱讀</span>
-      <span class="meta-item">{{ partial "icon.html" (dict "name" "message-circle") }} {{ $p.Params.replies | default 0 }} 則回覆</span>
+      <span class="meta-item">{{ partial "icon.html" (dict "name" "message-circle") }} {{ $p.Params.replies | default 0 }} 個回覆</span>
       <time class="meta-item" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
     </div>
   </div>

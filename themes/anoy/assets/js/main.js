@@ -27,8 +27,8 @@
       const isLight = root.dataset.theme === 'light';
       if (meta) meta.setAttribute('content', isLight ? '#f2efe4' : '#0d0f0e');
       buttons.forEach((button) => {
-        button.setAttribute('aria-label', isLight ? '切換為深色主題' : '切換為淺色主題');
-        button.setAttribute('title', isLight ? '切換為深色主題' : '切換為淺色主題');
+        button.setAttribute('aria-label', isLight ? '切換至深色主題' : '切換至淺色主題');
+        button.setAttribute('title', isLight ? '切換至深色主題' : '切換至淺色主題');
       });
     };
 
@@ -154,10 +154,10 @@
       { alias: 'Tails × Signal', number: '4C02', traits: ['唯讀媒介', '端對端加密'] },
       { alias: 'I2P × Age', number: '9B71', traits: ['大蒜路由', '檔案加密'] },
       { alias: 'Mullvad × Tor', number: '2E88', traits: ['雙重跳板', '現金付款'] },
-      { alias: 'Qubes × Split-GPG', number: 'D10A', traits: ['隔離網域', '金鑰不落盤'] },
+      { alias: 'Qubes × Split-GPG', number: 'D10A', traits: ['隔離域名', '金鑰不落盤'] },
       { alias: 'Arti × Snowflake', number: '6A3F', traits: ['可插拔傳輸', '抗封鎖'] },
       { alias: 'Whonix × Onion', number: '2046', traits: ['閘道隔離', '強制 Tor'] },
-      { alias: 'GrapheneOS × Orbot', number: '5520', traits: ['行動匿名', '最小權限'] }
+      { alias: 'GrapheneOS × Orbot', number: '5520', traits: ['流動匿名', '最小權限'] }
     ];
     let index = 0;
 
@@ -230,7 +230,7 @@
             if (textEl) textEl.textContent = original;
           }, 2000);
         } catch (error) {
-          showToast('複製失敗，請手動複製網址');
+          showToast('複製失敗，請手動複製連結');
         }
       });
     });
@@ -248,7 +248,7 @@
         try {
           await navigator.share({ title, text: title, url });
         } catch (error) {
-          // 使用者取消分享時不顯示錯誤
+          // 用戶取消分享時不顯示錯誤
         }
       });
     });
@@ -343,7 +343,7 @@
         <div class="search-empty">
           <span class="search-empty__icon" aria-hidden="true">!</span>
           <h3>情報索引暫時無法載入</h3>
-          <p>可能是網路連線問題，或網站仍在部署中。請稍後再試一次。</p>
+          <p>可能是網絡連線問題，或網站仍在部署中。請稍後再試一次。</p>
           <button type="button" class="btn btn--ghost btn--sm" data-search-retry>重新載入</button>
         </div>`;
     };
@@ -411,7 +411,7 @@
             .map((category) => `<span class="tag tag--accent">${highlight(category, terms)}</span>`)
             .join('');
           let excerpt = post.summary;
-          // 若摘要沒有命中關鍵字，從內文擷取鄰近片段，讓使用者知道為何找到這篇
+          // 若摘要沒有命中關鍵字，從內文擷取鄰近片段，讓用戶知道為何找到這篇
           if (termPattern && !termPattern.test(excerpt)) {
             const body = post.content.replace(/\s+/g, ' ').trim();
             const match = body.match(termPattern);
