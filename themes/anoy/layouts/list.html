@@ -1,4 +1,9 @@
 {{ define "main" }}
+{{- if eq .Section "projects" }}
+  {{ partial "project-list.html" . }}
+{{- else if eq .Section "events" }}
+  {{ partial "event-list.html" . }}
+{{- else }}
 {{- $pages := .Pages.ByDate.Reverse -}}
 {{- $paginator := .Paginate $pages -}}
 <section class="page-head">
@@ -32,4 +37,5 @@
     {{- end }}
   </div>
 </section>
+{{- end }}
 {{ end }}

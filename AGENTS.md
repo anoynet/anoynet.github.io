@@ -5,6 +5,7 @@
 ## 1. 專案定位
 
 - **匿名網絡社群@anoy.net** 是一個聚焦 **匿名技術、OSINT、網絡空間** 的技術交流社群與前沿資訊站。
+- 網站內容分為三大類型：**文章**（`content/posts/`，情報與技術分析）、**項目**（`content/projects/`，透過 GitHub 開源發佈；front matter 連結 repo／releases／授權）與**活動**（`content/events/`，線上／實體聚會；front matter 設定 eventStart／eventEnd／venue／format／registration 等）。
 - 內容為 **新聞／情報／技術分析**，不是情感聊天論壇，也不是匿名發文平台 Demo。
 - 語言：網站文案、文章、UI 一律使用 **繁體中文（zh-Hant）**；程式碼識別字用英文，註解可混用中文。
 - 技術：Hugo **0.148.1 extended**、自訂主題 `themes/anoy`、原生 JavaScript、純 CSS、無 npm 依賴。
@@ -44,7 +45,13 @@ content/
   tags/_index.md               標籤總覽頁的 title / description
   posts/_index.md              最新情報列表頁
   posts/*.md                   文章（目前 8 篇情報）
+  projects/_index.md           開源項目列表頁
+  projects/*.md                項目（GitHub 開源發佈；example-project.md 為 draft 示範）
+  events/_index.md             活動列表頁
+  events/*.md                  活動（example-event.md 為 draft 示範）
 archetypes/default.md          新文章範本（categories 預設 "匿名技術"）
+archetypes/projects.md         新項目範本（repo／releases／license 等欄位）
+archetypes/events.md           新活動範本（eventStart／eventEnd／venue／registration 等欄位）
 themes/anoy/
   assets/css/main.css          全站樣式（CSS 自訂屬性 token 在檔案頂部）
   assets/js/main.js            全站互動（無框架，功能以 safe() 包裹）
@@ -55,13 +62,13 @@ themes/anoy/
   static/site.webmanifest      PWA manifest
   layouts/
     baseof.html                外框：header / main / footer / toast / script
-    home.html                  首頁（Hero、最新文章卡片、版塊、熱門討論、情報方法、CTA）
+    home.html                  首頁（Hero、最新文章卡片、開源項目、活動、版塊、熱門討論、情報方法、CTA）
     home.json.json             搜尋索引（/index.json）
-    list.html                  Section 列表（/posts/）
+    list.html                  Section 列表（/posts/；/projects/ 與 /events/ 分別由 partial project-list、event-list 處理）
     term.html                  分類／標籤詞條頁（/categories/<term>/、/tags/<term>/）
     taxonomy.html              分類／標籤總覽（/categories/、/tags/）
     single.html                文章頁 + 一般頁面 + 搜尋頁入口（依 layout 分支；Hugo 0.148 扁平模板命名）
-    partials/                  head、schema、header、footer、share、post-row、related-card 等
+    partials/                  head、schema、header、footer、share、post-row、related-card、project-card、project-list、project-single、event-card、event-list、event-single 等
     shortcodes/note.html       提示方塊 {{< note type="tip|warn|note" >}}
     shortcodes/figure.html     圖說圖片 {{< figure src="..." caption="..." >}}
     _markup/render-link.html   內部絕對連結自動加站點子路徑
@@ -78,6 +85,8 @@ README.md                      使用者導向的完整說明
 - **版塊名稱**：`data/boards.yaml` 的 `name` 必須與文章 front matter `categories` 的第一個值完全相同（包含空格與大小寫）。
 - **版塊圖示**：`icon` 值是 `themes/anoy/assets/icons/<name>.svg` 的檔名（目前使用 `fingerprint`、`radar`、`globe`、`key`、`bug`、`terminal`）。
 - **文章 front matter**：`title`、`date`、`categories`、`tags`、`author`（匿名代號，如 `cipher_owl #7F3A`）、`replies`、`featured`、`description`；SEO 可選 `image`、`imageAlt`、`imageWidth`、`imageHeight`；`noindex: true` 可排除索引。
+- **項目 front matter**（`content/projects/`，`hugo new content projects/<slug>.md`）：`title`、`date`、`draft`、`tagline`、`description`、`repo`（GitHub 儲存庫）、`releases`、`homepage`、`license`、`language`、`version`、`status`、`platforms`（陣列）、`tags`、`featured`。項目頁由 `partial "project-single.html"` 產生：上方為 GitHub／Release 按鈕，右側列出項目資訊，下方為 Markdown 內容；`schema.html` 會輸出 `SoftwareSourceCode` 結構化資料。`content/projects/example-project.md` 是 `draft: true` 的本機示範，不會進入生產建置；正式項目請建立新檔案並把 `draft` 設為 `false`。`params.github` 控制首頁與列表空狀態的 GitHub 組織連結（預設 `https://github.com/anoynet`）。
+- **活動 front matter**（`content/events/`，`hugo new content events/<slug>.md`）：`title`、`date`（發佈日期）、`draft`、`tagline`、`description`、`eventStart`、`eventEnd`、`venue`、`format`（`線上`／`實體`／`混合`）、`price`、`registration`、`status`、`organizer`、`tags`、`featured`。活動頁由 `partial "event-single.html"` 產生，列表與首頁使用 `event-card.html`；`schema.html` 會輸出 `Event` 結構化資料（含 startDate／endDate／location／eventAttendanceMode）。`content/events/example-event.md` 是 `draft: true` 的本機示範，不會進入生產建置。
 - **日期**：Hugo 預設不建置未來日期的文章（`buildFuture = false`）。新增文章時 `date` 必須早於建置當下，或測試時加 `--buildFuture`。
 - **頁面標題**：`/categories/` 與 `/tags/` 的標題由 `content/categories/_index.md`、`content/tags/_index.md` 覆寫，不要改回讓 Hugo 自動產生 `Categories`／`Tags`。
 - **`content/` 下以 `_` 開頭的資料夾會被 Hugo 忽略**（例如 `_test/` 不會被建置）。
@@ -115,7 +124,7 @@ README.md                      使用者導向的完整說明
 - 響應式斷點：1080 / 1024 / 980 / 960 / 900 / 760 / 640 / 480 px；改版面後要檢查桌面（1440）、平板（820）、手機（390）皆無橫向溢出。
 - 所有動態效果尊重 `prefers-reduced-motion`；`.reveal` 進場由 `IntersectionObserver` 加 `.is-visible`，截圖或測試時可手動加上。
 - `main.js` 功能函式：`initTheme`、`initScroll`（header 狀態＋閱讀進度）、`initMobileNav`、`initReveal`、`initIdentityCard`（OPSEC 配置卡洗牌）、`initCopy`、`initNativeShare`、`initTocSpy`、`initSearch`、`initGiscus`。全部以 `safe()` 呼叫，新增功能請比照。
-- 搜尋索引由 `layouts/home.json.json` 產生（欄位：`title`、`url`、`summary`、`date`、`categories`、`tags`、`author`、`content`）；`initSearch` 前端比對 `contentLower`，改索引欄位時同步更新 JS。
+- 搜尋索引由 `layouts/home.json.json` 產生（文章、已發佈項目與活動；欄位：`title`、`url`、`summary`、`date`、`categories`、`tags`、`author`、`content`）；`initSearch` 前端比對 `contentLower`，改索引欄位時同步更新 JS。
 - 圖示以 `partial "icon.html" (dict "name" "search")` 使用；新增圖示請在 `themes/anoy/assets/icons/` 加入同名 SVG（24×24、`stroke="currentColor"`、`stroke-width="1.8"`、round caps）。
 - 新增圖片／OG 素材放在 `themes/anoy/static/images/`；OG 封面為 1200×630 PNG、`apple-touch-icon.png` 180×180、`icon-192.png`、`icon-512.png`。品牌文案變更時記得同步重製這些點陣圖。
 
@@ -127,12 +136,14 @@ README.md                      使用者導向的完整說明
 | JSON-LD 結構化資料 | `layouts/partials/schema.html` |
 | 文章分享列（X／FB／LINE／複製／原生分享） | `layouts/partials/share.html` + `main.js` `initNativeShare` |
 | 首頁 | `layouts/home.html` |
+| 開源項目列表／項目頁 | `layouts/partials/project-list.html`、`project-single.html`、`project-card.html` |
+| 活動列表／活動頁 | `layouts/partials/event-list.html`、`event-single.html`、`event-card.html` |
 | 文章頁／一般頁 | `layouts/single.html` |
 | 列表、版塊、標籤 | `layouts/list.html`、`term.html`、`taxonomy.html` |
 | 搜尋頁 UI | `layouts/partials/search-page.html` + `initSearch` |
 | 留言（Giscus 選填） | `layouts/partials/comments.html` + `initGiscus` |
 | 提示方塊／圖說 | `layouts/shortcodes/note.html`、`figure.html` |
-| 全站參數 | `hugo.toml`：`params.description`、`tagline`、`stats`、`seo`、`giscus`、`pagination.pagerSize`、`menus.main` |
+| 全站參數 | `hugo.toml`：`params.description`、`tagline`、`stats`、`seo`、`giscus`、`github`、`pagination.pagerSize`、`menus.main` |
 | 部署 | `.github/workflows/deploy.yml`（Hugo `0.148.1` extended；`configure-pages` 提供 `base_url`） |
 | 使用說明 | `README.md` |
 
@@ -152,8 +163,8 @@ README.md                      使用者導向的完整說明
 
 目前 repo 未內建自動化測試；開發時曾以 Playwright + 本機 HTTP 伺服器驗證（腳本在 `/tmp/opencode/pw`，不進版控）。至少完成：
 
-1. `hugo --gc --minify` 無 ERROR／WARN；Pages 數與預期一致（8 篇文章 → 約 91 pages）。
-2. 首頁、`/posts/`、`/posts/page/2/`、文章頁、`/categories/`、各版塊頁（含 `osint-情報`）、`/tags/`、`/about/`、`/guidelines/`、`/search/`、`/404.html` 均為 200。
+1. `hugo --gc --minify` 無 ERROR／WARN；Pages 數與預期一致（8 篇文章、無已發佈項目與活動 → 約 95 pages）。
+2. 首頁、`/posts/`、`/posts/page/2/`、文章頁、`/projects/`（本機另有 draft 示範項目頁 `/projects/example-project/`）、`/events/`（本機另有 draft 示範活動頁 `/events/example-event/`）、`/categories/`、各版塊頁（含 `osint-情報`）、`/tags/`、`/about/`、`/guidelines/`、`/search/`、`/404.html` 均為 200。
 3. 站內連結與資源（CSS、字型、圖片、icon、manifest、robots.txt、sitemap.xml、index.json）無 404；所有內部連結都帶站點子路徑。
 4. 互動：主題切換＋reload 持久化、手機選單開關／Esc、搜尋篩選＋高亮＋空狀態＋`?q=`、分頁、複製連結、分享連結單次編碼（不得含 `%253A`）、文章目錄滾動高亮。
 5. SEO：文章頁 canonical、`og:type=article`、`og:image` 與尺寸／alt、`article:section`、Twitter Card；JSON-LD 可被 `json.loads` 解析且含 `Organization`、`WebSite`、`BreadcrumbList`、`NewsArticle`；搜尋頁與 404 為 `noindex`；sitemap 不含 `/search/`。

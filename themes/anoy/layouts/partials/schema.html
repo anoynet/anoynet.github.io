@@ -53,6 +53,12 @@
   {{- if eq .Kind "term" -}}
     {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
   {{- end -}}
+{{- else if and (eq .Section "projects") .IsPage -}}
+  {{- $crumbs = $crumbs | append (dict "name" "開源項目" "url" ("projects/" | absURL)) -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+{{- else if and (eq .Section "events") .IsPage -}}
+  {{- $crumbs = $crumbs | append (dict "name" "活動" "url" ("events/" | absURL)) -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
 {{- else if eq .Kind "section" -}}
   {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
 {{- else -}}
@@ -110,6 +116,10 @@
     {{- $type = "AboutPage" -}}
   {{- else if eq $fileBase "search" -}}
     {{- $type = "SearchResultsPage" -}}
+  {{- else if and (eq .Section "projects") .IsPage -}}
+    {{- $type = "SoftwareSourceCode" -}}
+  {{- else if and (eq .Section "events") .IsPage -}}
+    {{- $type = "Event" -}}
   {{- end -}}
   {{- $pageTitle := cond $isHome (printf "%s — %s" site.Title site.Params.tagline) .Title -}}
   {{- $page := dict
@@ -123,6 +133,26 @@
     "inLanguage" $lang
   -}}
   {{- if not $isHome }}{{ $page = merge $page (dict "breadcrumb" (dict "@id" $breadcrumbID)) }}{{ end -}}
+  {{- if and (eq .Section "projects") .IsPage -}}
+    {{- with .Params.repo }}{{ $page = merge $page (dict "codeRepository" . "sameAs" .) }}{{ end -}}
+    {{- with .Params.language }}{{ $page = merge $page (dict "programmingLanguage" .) }}{{ end -}}
+    {{- with .Params.license }}{{ $page = merge $page (dict "license" .) }}{{ end -}}
+    {{- with .Params.version }}{{ $page = merge $page (dict "version" .) }}{{ end -}}
+    {{- with .Params.releases }}{{ $page = merge $page (dict "releaseNotes" .) }}{{ end -}}
+  {{- end -}}
+  {{- if and (eq .Section "events") .IsPage -}}
+    {{- with .Params.eventStart }}{{ $page = merge $page (dict "startDate" ((time.AsTime .).Format "2006-01-02T15:04:05Z07:00")) }}{{ end -}}
+    {{- with .Params.eventEnd }}{{ $page = merge $page (dict "endDate" ((time.AsTime .).Format "2006-01-02T15:04:05Z07:00")) }}{{ end -}}
+    {{- $format := .Params.format | default "" -}}
+    {{- if eq $format "線上" -}}
+      {{- $page = merge $page (dict "eventAttendanceMode" "https://schema.org/OnlineEventAttendanceMode" "location" (dict "@type" "VirtualLocation" "url" (.Params.registration | default .Permalink))) -}}
+    {{- else if eq $format "混合" -}}
+      {{- $page = merge $page (dict "eventAttendanceMode" "https://schema.org/MixedEventAttendanceMode" "location" (dict "@type" "Place" "name" (.Params.venue | default "線上與實體"))) -}}
+    {{- else -}}
+      {{- $page = merge $page (dict "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode" "location" (dict "@type" "Place" "name" (.Params.venue | default ""))) -}}
+    {{- end -}}
+    {{- $page = merge $page (dict "eventStatus" "https://schema.org/EventScheduled" "organizer" (dict "@type" "Organization" "name" (.Params.organizer | default site.Title) "url" site.Home.Permalink)) -}}
+  {{- end -}}
   {{- $graph = $graph | append $page -}}
 {{- end -}}
 

@@ -1,0 +1,33 @@
+{{- $projects := .Pages.ByDate.Reverse -}}
+{{- $github := site.Params.github | default "https://github.com/anoynet" -}}
+<section class="page-head">
+  <div class="container">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow"><span class="eyebrow__num">OPEN SOURCE</span> 開源項目</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="page-head__lead">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="section projects-list-section">
+  <div class="container">
+    {{- if $projects }}
+      <div class="project-cards">
+        {{- range $projects }}
+          {{ partial "project-card.html" . }}
+        {{- end }}
+      </div>
+    {{- else }}
+      <div class="projects-empty reveal">
+        <span class="projects-empty__icon">{{ partial "icon.html" (dict "name" "package") }}</span>
+        <div>
+          <h3>首個開源項目準備中</h3>
+          <p>Anoy 的項目會以開源方式在 GitHub 發佈：原始碼、Issue、Release 與授權全部公開。想第一時間看到新項目，可以先關注 GitHub 組織。</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="{{ $github }}" target="_blank" rel="noopener noreferrer">
+          在 GitHub 關注 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+        </a>
+      </div>
+    {{- end }}
+  </div>
+</section>

@@ -15,6 +15,8 @@
         <ul>
           <li><a href="{{ site.Home.RelPermalink }}">首頁</a></li>
           <li><a href="{{ "posts/" | relURL }}">所有情報</a></li>
+          <li><a href="{{ "projects/" | relURL }}">開源項目</a></li>
+          <li><a href="{{ "events/" | relURL }}">活動</a></li>
           <li><a href="{{ "categories/" | relURL }}">技術版塊</a></li>
           <li><a href="{{ "search/" | relURL }}">搜尋情報</a></li>
         </ul>
@@ -27,6 +29,7 @@
           <li><a href="{{ "guidelines/" | relURL }}">社群守則</a></li>
           <li><a href="{{ "guidelines/#join" | relURL }}">如何加入</a></li>
           <li><a href="{{ "tags/" | relURL }}">熱門標籤</a></li>
+          <li><a href="{{ site.Params.github | default "https://github.com/anoynet" }}" target="_blank" rel="noopener noreferrer">GitHub 組織</a></li>
         </ul>
       </div>
 

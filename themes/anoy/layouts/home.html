@@ -6,6 +6,10 @@
 {{- if not $featured -}}{{- $featured = index $posts 0 -}}{{- end -}}
 {{- $rest := first 5 (where $posts "Permalink" "!=" $featured.Permalink) -}}
 {{- $boards := site.Data.boards -}}
+{{- $projects := where site.RegularPages "Section" "projects" -}}
+{{- $projects = $projects.ByDate.Reverse -}}
+{{- $events := where site.RegularPages "Section" "events" -}}
+{{- $events = $events.ByDate.Reverse -}}
 {{- $heroAliases := slice "cipher_owl #7F3A" "traceroute #9B71" "nullbyte #D10A" "airgap_anne #6A3F" -}}
 
 {{/* ============ HERO ============ */}}
@@ -148,12 +152,78 @@
   </div>
 </section>
 
+{{/* ============ OPEN SOURCE PROJECTS ============ */}}
+<section class="section projects-section" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal"><span class="eyebrow__num">02</span> 開源項目</p>
+        <h2 id="projects-title" class="reveal" style="--delay: 60ms">在 GitHub 開源發佈的項目</h2>
+      </div>
+      <a class="section-link reveal" style="--delay: 120ms" href="{{ "projects/" | relURL }}">
+        所有項目 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+      </a>
+    </div>
+    {{- if $projects }}
+      <div class="project-cards">
+        {{- range first 3 $projects }}
+          {{ partial "project-card.html" . }}
+        {{- end }}
+      </div>
+    {{- else }}
+      <div class="projects-empty reveal">
+        <span class="projects-empty__icon">{{ partial "icon.html" (dict "name" "package") }}</span>
+        <div>
+          <h3>首個開源項目準備中</h3>
+          <p>Anoy 的項目會以開源方式在 GitHub 發佈：原始碼、Issue、Release 與授權全部公開。</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="{{ site.Params.github | default "https://github.com/anoynet" }}" target="_blank" rel="noopener noreferrer">
+          在 GitHub 關注 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+        </a>
+      </div>
+    {{- end }}
+  </div>
+</section>
+
+{{/* ============ EVENTS ============ */}}
+<section class="section events-section" aria-labelledby="events-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal"><span class="eyebrow__num">03</span> 活動</p>
+        <h2 id="events-title" class="reveal" style="--delay: 60ms">近期活動與社群聚會</h2>
+      </div>
+      <a class="section-link reveal" style="--delay: 120ms" href="{{ "events/" | relURL }}">
+        所有活動 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+      </a>
+    </div>
+    {{- if $events }}
+      <div class="project-cards">
+        {{- range first 3 $events }}
+          {{ partial "event-card.html" . }}
+        {{- end }}
+      </div>
+    {{- else }}
+      <div class="projects-empty reveal">
+        <span class="projects-empty__icon projects-empty__icon--event">{{ partial "icon.html" (dict "name" "calendar") }}</span>
+        <div>
+          <h3>首個活動準備中</h3>
+          <p>Anoy 的線上分享會、工作坊與社群聚會將陸續公佈，活動資訊、時間、地點與報名方式都會清楚列出。</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="{{ "guidelines/#join" | relURL }}">
+          了解如何加入 {{ partial "icon.html" (dict "name" "arrow-right") }}
+        </a>
+      </div>
+    {{- end }}
+  </div>
+</section>
+
 {{/* ============ BOARDS ============ */}}
 <section class="section boards-section" aria-labelledby="boards-title">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow reveal"><span class="eyebrow__num">02</span> 技術版塊</p>
+        <p class="eyebrow reveal"><span class="eyebrow__num">04</span> 技術版塊</p>
         <h2 id="boards-title" class="reveal" style="--delay: 60ms">選一個領域，<br>深入技術現場。</h2>
       </div>
       <a class="section-link reveal" style="--delay: 120ms" href="{{ "categories/" | relURL }}">
@@ -190,7 +260,7 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow reveal"><span class="eyebrow__num">03</span> 熱門討論</p>
+        <p class="eyebrow reveal"><span class="eyebrow__num">05</span> 熱門討論</p>
         <h2 id="threads-title" class="reveal" style="--delay: 60ms">熱門討論與本期焦點</h2>
       </div>
       <a class="section-link reveal" style="--delay: 120ms" href="{{ "posts/" | relURL }}">
@@ -270,7 +340,7 @@
   <div class="container">
     <div class="principles">
       <div class="principles__intro">
-        <p class="eyebrow reveal"><span class="eyebrow__num">04</span> 情報方法</p>
+        <p class="eyebrow reveal"><span class="eyebrow__num">06</span> 情報方法</p>
         <h2 id="principles-title" class="reveal" style="--delay: 60ms">我們如何產出<br>可信的情報？</h2>
         <p class="principles__lead reveal" style="--delay: 120ms">
           匿名不是掩飾，而是一種威脅模型。Anoy 以開源驗證、隔離實測與對抗性思維，整理每一則情報。
@@ -345,7 +415,7 @@
   <div class="container">
     <div class="cta-panel reveal">
       <div class="cta-panel__copy">
-        <p class="eyebrow eyebrow--ink"><span class="eyebrow__num">05</span> 加入 Anoy</p>
+        <p class="eyebrow eyebrow--ink"><span class="eyebrow__num">07</span> 加入 Anoy</p>
         <h2 id="cta-title">看懂網絡，<br>再決定相信什麼。</h2>
       </div>
       <div class="cta-panel__side">

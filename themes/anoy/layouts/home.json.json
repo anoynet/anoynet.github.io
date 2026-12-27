@@ -1,17 +1,41 @@
 {{- $posts := where site.RegularPages "Section" "posts" -}}
 {{- $posts = $posts.ByDate.Reverse -}}
-[
-{{- range $i, $p := $posts }}
-  {{- if $i }},{{ end }}
-  {
-    "title": {{ $p.Title | jsonify }},
-    "url": {{ $p.RelPermalink | jsonify }},
-    "summary": {{ ($p.Description | default ($p.Summary | plainify | truncate 130)) | jsonify }},
-    "date": {{ $p.Date.Format "2006-01-02" | jsonify }},
-    "categories": {{ $p.Params.categories | jsonify }},
-    "tags": {{ $p.Params.tags | jsonify }},
-    "author": {{ $p.Params.author | jsonify }},
-    "content": {{ $p.Plain | truncate 900 | jsonify }}
-  }
-{{- end }}
-]
+{{- $items := slice -}}
+{{- range $posts -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "summary" (.Description | default (.Summary | plainify | truncate 130))
+    "date" (.Date.Format "2006-01-02")
+    "categories" (.Params.categories | default slice)
+    "tags" (.Params.tags | default slice)
+    "author" (.Params.author | default "匿名貢獻者")
+    "content" (.Plain | truncate 900)
+  ) -}}
+{{- end -}}
+{{- range where site.RegularPages "Section" "projects" -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "summary" (.Description | default (.Params.tagline | default (.Summary | plainify | truncate 130)))
+    "date" (.Date.Format "2006-01-02")
+    "categories" (slice "開源項目")
+    "tags" (.Params.tags | default slice)
+    "author" "Anoy.net"
+    "content" (printf "%s %s %s %s" (.Params.tagline | default "") (.Params.language | default "") (.Params.license | default "") (.Params.repo | default "") | truncate 400)
+  ) -}}
+{{- end -}}
+{{- range where site.RegularPages "Section" "events" -}}
+  {{- $start := time.AsTime .Params.eventStart -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "summary" (.Description | default (.Params.tagline | default (.Summary | plainify | truncate 130)))
+    "date" (.Date.Format "2006-01-02")
+    "categories" (slice "活動")
+    "tags" (.Params.tags | default slice)
+    "author" (.Params.organizer | default "Anoy 社群")
+    "content" (printf "%s %s %s %s" (.Params.tagline | default "") ($start.Format "2006-01-02 15:04") (.Params.venue | default "") (.Plain | truncate 500))
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

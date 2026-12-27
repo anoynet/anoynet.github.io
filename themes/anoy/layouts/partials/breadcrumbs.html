@@ -3,6 +3,12 @@
   {{- if eq .Section "posts" }}
     <span class="breadcrumbs__sep" aria-hidden="true">/</span>
     <a href="{{ "posts/" | relURL }}">所有情報</a>
+  {{- else if and (eq .Section "projects") .IsPage }}
+    <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+    <a href="{{ "projects/" | relURL }}">開源項目</a>
+  {{- else if and (eq .Section "events") .IsPage }}
+    <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+    <a href="{{ "events/" | relURL }}">活動</a>
   {{- else if or (eq .Kind "taxonomy") (eq .Kind "term") }}
     <span class="breadcrumbs__sep" aria-hidden="true">/</span>
     {{- if eq .Data.Singular "category" }}

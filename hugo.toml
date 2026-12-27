@@ -42,6 +42,14 @@ timeZone = "Asia/Taipei"
     pageRef = "/posts"
     weight = 10
   [[menus.main]]
+    name = "項目"
+    pageRef = "/projects"
+    weight = 15
+  [[menus.main]]
+    name = "活動"
+    pageRef = "/events"
+    weight = 17
+  [[menus.main]]
     name = "版塊"
     identifier = "boards"
     url = "categories/"
@@ -59,6 +67,7 @@ timeZone = "Asia/Taipei"
   description = "Anoy 是一個聚焦匿名技術、OSINT 與網絡空間的技術交流社群與前沿資訊站。我們追蹤私隱工具、開源情報與資安趨勢，把複雜的技術拆成可驗證、可操作的知識。"
   tagline = "掌握匿名技術，讀懂網絡空間。"
   ogImage = "images/og-cover.png"
+  github = "https://github.com/anoynet"
 
   # SEO 與社群分享（選填）
   [params.seo]

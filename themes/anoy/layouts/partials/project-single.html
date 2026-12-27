@@ -1,0 +1,70 @@
+{{- $p := . -}}
+<article class="project-article">
+  <header class="page-head project-head">
+    <div class="container">
+      {{ partial "breadcrumbs.html" . }}
+      <p class="eyebrow"><span class="eyebrow__num">OPEN SOURCE</span> 開源項目</p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.tagline }}<p class="page-head__lead">{{ . }}</p>{{ end }}
+      {{- with .Description }}<p class="page-head__desc">{{ . }}</p>{{ end }}
+      <div class="project-actions">
+        {{- with .Params.repo }}
+          <a class="btn btn--primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+            {{ partial "icon.html" (dict "name" "git-branch") }} 在 GitHub 查看
+          </a>
+        {{- end }}
+        {{- with .Params.releases }}
+          <a class="btn btn--ghost" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+            {{ partial "icon.html" (dict "name" "download") }} 下載 Release
+          </a>
+        {{- end }}
+        {{- with .Params.homepage }}
+          <a class="btn btn--ghost" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+            {{ partial "icon.html" (dict "name" "globe") }} 項目網站
+          </a>
+        {{- end }}
+      </div>
+    </div>
+  </header>
+
+  <div class="container project-layout">
+    <div class="project-main">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      {{- with .Params.tags }}
+        <div class="article-tags">
+          <span class="article-tags__label mono">標籤</span>
+          {{- range . }}
+            <a class="tag" href="{{ partial "tag-url.html" . }}">#{{ . }}</a>
+          {{- end }}
+        </div>
+      {{- end }}
+    </div>
+
+    <aside class="project-sidebar" aria-label="項目資訊">
+      <div class="side-card project-facts">
+        <p class="side-card__title">{{ partial "icon.html" (dict "name" "info") }} 項目資訊</p>
+        <dl class="project-facts__list">
+          {{- with .Params.status }}<div><dt>狀態</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{- with .Params.version }}<div><dt>版本</dt><dd class="mono">{{ . }}</dd></div>{{ end }}
+          {{- with .Params.language }}<div><dt>語言</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{- with .Params.license }}<div><dt>授權</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{- with .Params.platforms }}<div><dt>平台</dt><dd>{{ delimit . " · " }}</dd></div>{{ end }}
+          <div><dt>發佈日期</dt><dd class="mono">{{ .Date.Format "2006.01.02" }}</dd></div>
+        </dl>
+      </div>
+
+      {{- with .Params.repo }}
+      <div class="side-card side-card--cta">
+        <p class="side-card__label mono">OPEN SOURCE</p>
+        <p class="side-card__cta-title">原始碼就在 GitHub</p>
+        <p class="side-card__bio">Issue、Pull Request、Release 與授權資訊全部公開，歡迎查閱與參與。</p>
+        <a class="btn btn--primary btn--sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+          {{ partial "icon.html" (dict "name" "arrow-up-right") }} 前往儲存庫
+        </a>
+      </div>
+      {{- end }}
+    </aside>
+  </div>
+</article>

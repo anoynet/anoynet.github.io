@@ -137,6 +137,10 @@
     {{- end }}
   </article>
 
+{{- else if eq .Section "projects" }}
+  {{ partial "project-single.html" . }}
+{{- else if eq .Section "events" }}
+  {{ partial "event-single.html" . }}
 {{- else }}
   {{- $eyebrow := .Params.eyebrow | default "ANOY" -}}
   <article class="page-article">

@@ -1,0 +1,32 @@
+{{- $events := .Pages.ByDate.Reverse -}}
+<section class="page-head">
+  <div class="container">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow"><span class="eyebrow__num">EVENTS</span> 活動</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="page-head__lead">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="section projects-list-section">
+  <div class="container">
+    {{- if $events }}
+      <div class="project-cards">
+        {{- range $events }}
+          {{ partial "event-card.html" . }}
+        {{- end }}
+      </div>
+    {{- else }}
+      <div class="projects-empty reveal">
+        <span class="projects-empty__icon">{{ partial "icon.html" (dict "name" "calendar") }}</span>
+        <div>
+          <h3>首個活動準備中</h3>
+          <p>Anoy 的線上分享會、工作坊與社群聚會將陸續在這裡公佈，活動資訊、時間、地點與報名方式都會清楚列出。</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="{{ "guidelines/#join" | relURL }}">
+          了解如何加入 {{ partial "icon.html" (dict "name" "arrow-right") }}
+        </a>
+      </div>
+    {{- end }}
+  </div>
+</section>

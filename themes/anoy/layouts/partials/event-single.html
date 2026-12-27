@@ -1,0 +1,65 @@
+{{- $p := . -}}
+{{- $start := time.AsTime .Params.eventStart -}}
+{{- $end := "" -}}
+{{- with .Params.eventEnd }}{{ $end = time.AsTime . }}{{ end -}}
+<article class="project-article event-article">
+  <header class="page-head project-head">
+    <div class="container">
+      {{ partial "breadcrumbs.html" . }}
+      <p class="eyebrow"><span class="eyebrow__num">EVENTS</span> 活動</p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.tagline }}<p class="page-head__lead">{{ . }}</p>{{ end }}
+      {{- with .Description }}<p class="page-head__desc">{{ . }}</p>{{ end }}
+      <div class="project-actions">
+        {{- with .Params.registration }}
+          <a class="btn btn--primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+            {{ partial "icon.html" (dict "name" "arrow-up-right") }} 報名參加
+          </a>
+        {{- end }}
+        <a class="btn btn--ghost" href="{{ "events/" | relURL }}">
+          {{ partial "icon.html" (dict "name" "calendar") }} 所有活動
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container project-layout">
+    <div class="project-main">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      {{- with .Params.tags }}
+        <div class="article-tags">
+          <span class="article-tags__label mono">標籤</span>
+          {{- range . }}
+            <a class="tag" href="{{ partial "tag-url.html" . }}">#{{ . }}</a>
+          {{- end }}
+        </div>
+      {{- end }}
+    </div>
+
+    <aside class="project-sidebar" aria-label="活動資訊">
+      <div class="side-card project-facts">
+        <p class="side-card__title">{{ partial "icon.html" (dict "name" "calendar") }} 活動資訊</p>
+        <dl class="project-facts__list">
+          <div><dt>開始時間</dt><dd class="mono">{{ $start.Format "2006.01.02 (Mon) 15:04" }}</dd></div>
+          {{- with $end }}<div><dt>結束時間</dt><dd class="mono">{{ .Format "15:04" }}</dd></div>{{ end }}
+          {{- with .Params.venue }}<div><dt>地點</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{- with .Params.format }}<div><dt>形式</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{- with .Params.price }}<div><dt>費用</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{- with .Params.organizer }}<div><dt>主辦</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{- with .Params.status }}<div><dt>狀態</dt><dd>{{ . }}</dd></div>{{ end }}
+        </dl>
+      </div>
+
+      <div class="side-card side-card--cta">
+        <p class="side-card__label mono">COMMUNITY</p>
+        <p class="side-card__cta-title">想一起籌辦活動？</p>
+        <p class="side-card__bio">Anoy 的活動由社群成員自發籌辦。如果你有分享題目或場地想法，歡迎先讀社群守則再聯絡我們。</p>
+        <a class="btn btn--primary btn--sm" href="{{ "guidelines/#join" | relURL }}">
+          {{ partial "icon.html" (dict "name" "arrow-right") }} 了解如何加入
+        </a>
+      </div>
+    </aside>
+  </div>
+</article>

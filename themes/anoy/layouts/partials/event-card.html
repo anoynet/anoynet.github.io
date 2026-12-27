@@ -1,0 +1,31 @@
+{{- $p := . -}}
+{{- $start := time.AsTime $p.Params.eventStart -}}
+<article class="project-card event-card reveal">
+  <div class="project-card__top">
+    <span class="project-card__icon">{{ partial "icon.html" (dict "name" "calendar") }}</span>
+    <div class="project-card__badges">
+      {{- with $p.Params.status }}<span class="project-status">{{ . }}</span>{{ end -}}
+      {{- with $p.Params.format }}<span class="tag mono">{{ . }}</span>{{ end -}}
+    </div>
+  </div>
+  <div class="project-card__body">
+    <p class="event-card__date mono">{{ $start.Format "2006.01.02 (Mon) 15:04" }}</p>
+    <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    {{- with $p.Params.tagline }}<p class="project-card__tagline">{{ . }}</p>{{ end -}}
+    {{- with $p.Description }}<p class="project-card__desc">{{ . }}</p>{{ end -}}
+    <div class="project-card__meta mono">
+      {{- with $p.Params.venue }}<span>{{ partial "icon.html" (dict "name" "map-pin") }} {{ . }}</span>{{ end -}}
+      {{- with $p.Params.price }}<span>{{ partial "icon.html" (dict "name" "ticket") }} {{ . }}</span>{{ end -}}
+    </div>
+  </div>
+  <div class="project-card__foot">
+    {{- with $p.Params.registration }}
+      <a class="project-card__repo" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+        {{ partial "icon.html" (dict "name" "arrow-up-right") }} 報名參加
+      </a>
+    {{- end }}
+    <a class="project-card__more" href="{{ $p.RelPermalink }}">
+      活動詳情 {{ partial "icon.html" (dict "name" "arrow-right") }}
+    </a>
+  </div>
+</article>

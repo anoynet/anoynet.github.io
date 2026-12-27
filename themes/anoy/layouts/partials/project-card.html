@@ -1,0 +1,30 @@
+{{- $p := . -}}
+<article class="project-card reveal">
+  <div class="project-card__top">
+    <span class="project-card__icon">{{ partial "icon.html" (dict "name" "package") }}</span>
+    <div class="project-card__badges">
+      {{- with $p.Params.status }}<span class="project-status">{{ . }}</span>{{ end -}}
+      {{- with $p.Params.version }}<span class="tag mono">{{ . }}</span>{{ end -}}
+    </div>
+  </div>
+  <div class="project-card__body">
+    <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    {{- with $p.Params.tagline }}<p class="project-card__tagline">{{ . }}</p>{{ end -}}
+    {{- with $p.Description }}<p class="project-card__desc">{{ . }}</p>{{ end -}}
+    <div class="project-card__meta mono">
+      {{- with $p.Params.language }}<span>{{ partial "icon.html" (dict "name" "terminal") }} {{ . }}</span>{{ end -}}
+      {{- with $p.Params.license }}<span>{{ partial "icon.html" (dict "name" "shield") }} {{ . }}</span>{{ end -}}
+      {{- with $p.Params.platforms }}<span>{{ partial "icon.html" (dict "name" "globe") }} {{ delimit . " · " }}</span>{{ end -}}
+    </div>
+  </div>
+  <div class="project-card__foot">
+    {{- with $p.Params.repo }}
+      <a class="project-card__repo" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+        {{ partial "icon.html" (dict "name" "git-branch") }} GitHub 原始碼
+      </a>
+    {{- end }}
+    <a class="project-card__more" href="{{ $p.RelPermalink }}">
+      了解項目 {{ partial "icon.html" (dict "name" "arrow-right") }}
+    </a>
+  </div>
+</article>
