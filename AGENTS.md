@@ -62,7 +62,7 @@ themes/anoy/
   static/site.webmanifest      PWA manifest
   layouts/
     baseof.html                外框：header / main / footer / toast / script
-    home.html                  首頁（Hero、最新文章卡片、開源項目、活動、版塊、熱門討論、情報方法、CTA）
+    home.html                  首頁（Hero、最新文章卡片、開源項目、活動、版塊、熱門討論、CTA）
     home.json.json             搜尋索引（/index.json）
     list.html                  Section 列表（/posts/；/projects/ 與 /events/ 分別由 partial project-list、event-list 處理）
     term.html                  分類／標籤詞條頁（/categories/<term>/、/tags/<term>/）

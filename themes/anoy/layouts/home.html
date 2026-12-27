@@ -25,20 +25,20 @@
       </p>
 
       <h1 class="hero__title hero-in" id="hero-title" style="--d: 80ms">
-        <span class="hero__line">掌握匿名技術，</span>
-        <span class="hero__line">讀懂<em>網絡空間<svg class="hero__scribble" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C46 5 96 4 140 8c30 3 54 2 76-2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></em>。</span>
+        <span class="hero__line">匿名技術、OSINT</span>
+        <span class="hero__line">還有<em>網絡空間<svg class="hero__scribble" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C46 5 96 4 140 8c30 3 54 2 76-2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></em>。</span>
       </h1>
 
       <p class="hero__lead hero-in" style="--d: 160ms">
-        Anoy 是一個聚焦匿名技術、OSINT 與網絡空間的技術交流社群與前沿資訊站。我們追蹤私隱工具、開源情報與資安趨勢，把複雜的技術拆成可驗證、可操作的知識。
+        Anoy 是一個關注匿名技術、OSINT 與網絡空間的技術社群與資訊站。這裡有工具實測、趨勢整理、開源項目和社群活動，也歡迎你匿名分享自己的觀察。
       </p>
 
       <div class="hero__actions hero-in" style="--d: 240ms">
         <a class="btn btn--primary" href="{{ "posts/" | relURL }}">
-          閱讀最新情報 {{ partial "icon.html" (dict "name" "arrow-right") }}
+          看看最新文章 {{ partial "icon.html" (dict "name" "arrow-right") }}
         </a>
-        <a class="btn btn--ghost" href="{{ "categories/" | relURL }}">
-          探索技術版塊 {{ partial "icon.html" (dict "name" "radar") }}
+        <a class="btn btn--ghost" href="{{ "projects/" | relURL }}">
+          逛逛開源項目 {{ partial "icon.html" (dict "name" "package") }}
         </a>
       </div>
 
@@ -48,7 +48,7 @@
             {{ partial "avatar.html" (dict "name" . "class" "avatar--stack") }}
           {{- end }}
         </div>
-        <p><strong>{{ site.Params.stats.members }}</strong> 位研究者與開發者，正在交換情報</p>
+        <p><strong>{{ site.Params.stats.members }}</strong> 位成員在這裡寫文章、聊技術</p>
       </div>
     </div>
 
@@ -114,10 +114,10 @@
     <div class="section-head">
       <div>
         <p class="eyebrow reveal"><span class="eyebrow__num">01</span> 最新文章</p>
-        <h2 id="articles-title" class="reveal" style="--delay: 60ms">最新發佈的情報</h2>
+        <h2 id="articles-title" class="reveal" style="--delay: 60ms">最近更新的文章</h2>
       </div>
       <a class="section-link reveal" style="--delay: 120ms" href="{{ "posts/" | relURL }}">
-        查看全部情報 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
+        所有文章 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
       </a>
     </div>
 
@@ -158,7 +158,7 @@
     <div class="section-head">
       <div>
         <p class="eyebrow reveal"><span class="eyebrow__num">02</span> 開源項目</p>
-        <h2 id="projects-title" class="reveal" style="--delay: 60ms">在 GitHub 開源發佈的項目</h2>
+        <h2 id="projects-title" class="reveal" style="--delay: 60ms">全部都在 GitHub 開源</h2>
       </div>
       <a class="section-link reveal" style="--delay: 120ms" href="{{ "projects/" | relURL }}">
         所有項目 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
@@ -191,7 +191,7 @@
     <div class="section-head">
       <div>
         <p class="eyebrow reveal"><span class="eyebrow__num">03</span> 活動</p>
-        <h2 id="events-title" class="reveal" style="--delay: 60ms">近期活動與社群聚會</h2>
+        <h2 id="events-title" class="reveal" style="--delay: 60ms">近期活動</h2>
       </div>
       <a class="section-link reveal" style="--delay: 120ms" href="{{ "events/" | relURL }}">
         所有活動 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
@@ -224,7 +224,7 @@
     <div class="section-head">
       <div>
         <p class="eyebrow reveal"><span class="eyebrow__num">04</span> 技術版塊</p>
-        <h2 id="boards-title" class="reveal" style="--delay: 60ms">選一個領域，<br>深入技術現場。</h2>
+        <h2 id="boards-title" class="reveal" style="--delay: 60ms">挑個版塊看看。</h2>
       </div>
       <a class="section-link reveal" style="--delay: 120ms" href="{{ "categories/" | relURL }}">
         全部版塊 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
@@ -261,7 +261,7 @@
     <div class="section-head">
       <div>
         <p class="eyebrow reveal"><span class="eyebrow__num">05</span> 熱門討論</p>
-        <h2 id="threads-title" class="reveal" style="--delay: 60ms">熱門討論與本期焦點</h2>
+        <h2 id="threads-title" class="reveal" style="--delay: 60ms">熱門討論</h2>
       </div>
       <a class="section-link reveal" style="--delay: 120ms" href="{{ "posts/" | relURL }}">
         所有情報 {{ partial "icon.html" (dict "name" "arrow-up-right") }}
@@ -274,7 +274,7 @@
       <article class="thread-feature reveal">
         <a class="thread-feature__art" href="{{ .RelPermalink }}" aria-hidden="true" tabindex="-1">
           <span class="thread-feature__art-top mono">
-            <span>本期焦點</span>
+            <span>編輯推介</span>
             <span>{{ .Date.Format "2006.01.02" }}</span>
           </span>
           <span class="thread-feature__quote">“</span>
@@ -327,84 +327,9 @@
         {{- end }}
         <div class="thread-list__more reveal">
           <a class="btn btn--ghost btn--sm" href="{{ "posts/" | relURL }}">
-            查看全部情報 {{ partial "icon.html" (dict "name" "arrow-right") }}
+            所有文章 {{ partial "icon.html" (dict "name" "arrow-right") }}
           </a>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-{{/* ============ PRINCIPLES ============ */}}
-<section class="section principles-section" aria-labelledby="principles-title">
-  <div class="container">
-    <div class="principles">
-      <div class="principles__intro">
-        <p class="eyebrow reveal"><span class="eyebrow__num">06</span> 情報方法</p>
-        <h2 id="principles-title" class="reveal" style="--delay: 60ms">我們如何產出<br>可信的情報？</h2>
-        <p class="principles__lead reveal" style="--delay: 120ms">
-          匿名不是掩飾，而是一種威脅模型。Anoy 以開源驗證、隔離實測與對抗性思維，整理每一則情報。
-        </p>
-
-        <div class="pledges reveal" style="--delay: 180ms">
-          <p class="pledges__title mono">三條底線 / THE BASELINE</p>
-          <ul>
-            <li>{{ partial "icon.html" (dict "name" "check") }} 不公開未披露的個人資料</li>
-            <li>{{ partial "icon.html" (dict "name" "check") }} 不提供入侵與跟蹤教學</li>
-            <li>{{ partial "icon.html" (dict "name" "check") }} 不散佈未經查證情報</li>
-          </ul>
-          <a class="section-link" href="{{ "guidelines/" | relURL }}">閱讀完整守則 {{ partial "icon.html" (dict "name" "arrow-up-right") }}</a>
-        </div>
-      </div>
-
-      <div class="principles__list">
-        <article class="principle reveal">
-          <span class="principle__num mono">01</span>
-          <div>
-            <h3>開源驗證</h3>
-            <p>情報盡可能附上原始來源、時間戳與重現步驟，並清楚區分「已證實」與「待查證」，讓讀者能自行判斷。</p>
-          </div>
-        </article>
-        <article class="principle reveal" style="--delay: 80ms">
-          <span class="principle__num mono">02</span>
-          <div>
-            <h3>實測優先</h3>
-            <p>工具與方法在隔離環境中驗證，記錄版本與設定，拒絕把行銷文案當成資安結論。</p>
-          </div>
-        </article>
-        <article class="principle reveal" style="--delay: 160ms">
-          <span class="principle__num mono">03</span>
-          <div>
-            <h3>對抗性思考</h3>
-            <p>同時從攻擊者與防禦者的視角檢視問題，先理解威脅模型與失效模式，再討論該用什麼工具。</p>
-          </div>
-        </article>
-        <article class="principle reveal" style="--delay: 240ms">
-          <span class="principle__num mono">04</span>
-          <div>
-            <h3>倫理底線</h3>
-            <p>不公開未披露的個人資料，不提供跟蹤或入侵教學，支持負責任披露與當事人安全優先的調查方法。</p>
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <div class="stats reveal" aria-label="社群數據">
-      <div class="stats__item">
-        <span class="stats__num">{{ site.Params.stats.briefs }}</span>
-        <span class="stats__label mono">情報簡報</span>
-      </div>
-      <div class="stats__item">
-        <span class="stats__num">{{ site.Params.stats.tools }}</span>
-        <span class="stats__label mono">工具實測</span>
-      </div>
-      <div class="stats__item">
-        <span class="stats__num">{{ site.Params.stats.members }}</span>
-        <span class="stats__label mono">技術成員</span>
-      </div>
-      <div class="stats__item">
-        <span class="stats__num">{{ site.Params.stats.boards }}</span>
-        <span class="stats__label mono">技術版塊</span>
       </div>
     </div>
   </div>
@@ -415,16 +340,16 @@
   <div class="container">
     <div class="cta-panel reveal">
       <div class="cta-panel__copy">
-        <p class="eyebrow eyebrow--ink"><span class="eyebrow__num">07</span> 加入 Anoy</p>
-        <h2 id="cta-title">看懂網絡，<br>再決定相信什麼。</h2>
+        <p class="eyebrow eyebrow--ink"><span class="eyebrow__num">06</span> 加入 Anoy</p>
+        <h2 id="cta-title">有想法？<br>寫下來就對了。</h2>
       </div>
       <div class="cta-panel__side">
-        <p>從一份每週情報簡報開始。選一個代號，加入匿名技術、OSINT 與網絡空間的討論，把值得驗證的線索留在這裡。</p>
+        <p>不用註冊，也不用真名。選一個代號，就可以開始寫文章、分享實測或參與討論。</p>
         <div class="cta-panel__actions">
           <a class="btn btn--ink" href="{{ "guidelines/#join" | relURL }}">
-            加入技術交流 {{ partial "icon.html" (dict "name" "arrow-right") }}
+            加入社群 {{ partial "icon.html" (dict "name" "arrow-right") }}
           </a>
-          <a class="btn btn--outline-ink" href="{{ "about/" | relURL }}">先了解 Anoy</a>
+          <a class="btn btn--outline-ink" href="{{ "about/" | relURL }}">了解 Anoy</a>
         </div>
       </div>
       <svg class="cta-panel__watermark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">

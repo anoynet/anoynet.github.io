@@ -4702,3 +4702,91 @@ a.tag--accent:hover {
   font-size: 0.72rem;
   letter-spacing: 0.04em;
 }
+
+/* ==========================================================================
+   YOUNGER UI PASS — 較輕盈、友善的視覺調整
+   ========================================================================== */
+:root,
+html[data-theme="dark"] {
+  --bg: #080c10;
+  --bg-elev: #0e141a;
+  --bg-elev-2: #141d24;
+}
+body::before {
+  opacity: 0.5;
+}
+.hero__title {
+  font-size: clamp(2.4rem, 4.8vw, 4.1rem);
+}
+.section-head h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+}
+.cta-panel h2 {
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+}
+.hero__badge {
+  border-radius: 999px;
+}
+.board-card,
+.article-card,
+.thread-feature,
+.related-card,
+.project-card,
+.side-card,
+.post-nav__item,
+.pledges,
+.comments-empty,
+.empty-state,
+.search-result,
+.search-empty,
+.toc-details,
+.projects-empty {
+  border-radius: 12px;
+}
+.board-card__icon,
+.project-card__icon,
+.projects-empty__icon,
+.comments-empty__icon,
+.callout__icon,
+.float-note__icon,
+.board-card__arrow,
+.post-row__go,
+.thread-row__go {
+  border-radius: 8px;
+}
+.board-card__arrow,
+.post-row__go,
+.thread-row__go {
+  border-radius: 50%;
+}
+.icon-btn {
+  border-radius: 10px;
+}
+.id-card {
+  border-radius: 18px;
+}
+.id-card__visual {
+  border-radius: 10px;
+}
+.id-card__traits span {
+  border-radius: 999px;
+}
+.tag,
+.chip,
+.copy-btn,
+.share-btn {
+  border-radius: 999px;
+}
+.chip {
+  padding: 0.45rem 0.95rem;
+}
+.search-box {
+  border-radius: 12px;
+}
+.search-clear {
+  border-radius: 50%;
+}
+.pagination a,
+.pagination > span {
+  border-radius: 8px;
+}
